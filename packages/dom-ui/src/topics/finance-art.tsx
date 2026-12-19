@@ -69,6 +69,29 @@ export const financeScenes: Record<string, ReactNode> = {
     </>
   ),
 
+  // An umbrella over a medical cross and a coin: cover for health and pension.
+  "social-insurance": (
+    <>
+      {ground}
+      <path
+        d="M88 98a72 62 0 0 1 144 0a24 10 0 0 0-48 0a24 10 0 0 0-48 0a24 10 0 0 0-48 0z"
+        fill={soft}
+        {...outline}
+      />
+      <path d="M160 36Q138 62 136 98M160 36Q182 62 184 98" {...detail} />
+      <path d="M160 30v6M160 89v40a9 9 0 0 1-18 0" fill="none" {...outline} />
+      <path
+        d="M105 112h10v9h9v10h-9v9h-10v-9h-9v-10h9z"
+        fill={accent}
+        {...outline}
+      />
+      <circle cx="208" cy="126" r="16" fill={surface} {...outline} />
+      <text x="208" y="132" fontSize="18" fill={accent} {...figure}>
+        ¥
+      </text>
+    </>
+  ),
+
   // A house on a fixed rate: the roof and door carry the accent.
   mortgage: (
     <>
@@ -363,6 +386,22 @@ export const financeOperationPaths: Record<string, ReactNode> = {
   // Receipt with the tax taken out.
   "remove-tax": (
     <path d="M4 3h11v17l-2.75-2-2.75 2-2.75-2L4 20zM7 7.5h5M7 11h3M16.5 12h6" />
+  ),
+  // A shield with a cross: health cover out of monthly pay.
+  "kyokai-monthly": (
+    <path d="M12 3l7.5 2.5v6c0 4.5-3 7.5-7.5 9.5-4.5-2-7.5-5-7.5-9.5v-6zM12 8.5v6M9 11.5h6" />
+  ),
+  // An envelope with a coin above it: a bonus.
+  "kyokai-bonus": (
+    <>
+      <rect x="3.5" y="10" width="17" height="10.5" rx="1.5" />
+      <path d="M4 11l8 5.5 8-5.5" />
+      <circle cx="12" cy="5.5" r="2.5" />
+    </>
+  ),
+  // A company building: the employer's own insurer.
+  "union-monthly": (
+    <path d="M5 20.5V4h9v16.5M14 10h5v10.5M3 20.5h18M8 8h3M8 12h3M8 16h3" />
   ),
   // Balance stepping down to zero.
   amortize: <path d="M4 4v16h16M7 7h3v4h3v4h4v3" />,

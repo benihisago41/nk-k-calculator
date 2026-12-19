@@ -366,6 +366,11 @@ export const en = {
     "See what a meeting costs from who attends and what they earn, per meeting and per year, with a live cost ticker.",
   "calculator.meeting-cost.search":
     "meeting cost salary hourly time team standup recurring calendar",
+  "calculator.social-insurance.title": "Japanese social insurance calculator",
+  "calculator.social-insurance.description":
+    "Estimate the health, care, pension and employment insurance withheld from monthly pay or a bonus in Japan.",
+  "calculator.social-insurance.search":
+    "japan social insurance premium health pension shakai hoken kenpo payroll",
 } as const;
 
 export type MessageKey = keyof typeof en;

@@ -40,6 +40,7 @@ export const seoTitles = {
   "steel-weight": "Steel weight calculator for rebar, plate and pipe",
   "earthwork-volume": "Earthwork calculator for cut and fill volume",
   "consumption-tax": "Japanese consumption tax calculator",
+  "social-insurance": "Japanese social insurance premium calculator",
   "business-days": "Japanese business day calculator with holidays",
   macros: "Macro calculator: protein, carbs and fat in grams",
   "margin-markup": "Margin and markup calculator: profit margin vs markup",
@@ -157,6 +158,8 @@ export const metaDescriptions = {
     "Find cut and fill volume by the average end area method and convert between bank, loose and compacted soil, with each step shown. Free.",
   "consumption-tax":
     "Add Japanese consumption tax to a price or take it out, at the 10%, 8% or 1% rate and with your choice of rounding. Free, with steps shown.",
+  "social-insurance":
+    "Estimate health, care, pension and employment insurance withheld from monthly pay or a bonus in Japan, by prefecture and age. Free, steps shown.",
   "business-days":
     "Count business days in Japan between two dates, or find the date some business days later, with national holidays included. Free and instant.",
   macros:
