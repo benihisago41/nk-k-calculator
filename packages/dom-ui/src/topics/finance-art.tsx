@@ -92,6 +92,90 @@ export const financeScenes: Record<string, ReactNode> = {
     </>
   ),
 
+  // Rising tax brackets: each step of income is taxed at a higher rate.
+  "japan-income-tax": (
+    <>
+      {ground}
+      <path
+        d="M72 148V120H116V96H160V68H204V36H248V148Z"
+        fill={soft}
+        {...outline}
+      />
+      <path d="M204 36H248V148H204Z" fill={accent} {...outline} />
+      <path d="M116 120V148M160 96V148" {...detail} />
+      <text x="112" y="72" fontSize="22" fill={accent} {...figure}>
+        %
+      </text>
+    </>
+  ),
+
+  // A town hall with a flag: the tax paid to where you live.
+  "resident-tax": (
+    <>
+      {ground}
+      <rect
+        x="72"
+        y="92"
+        width="176"
+        height="56"
+        rx="4"
+        fill={soft}
+        {...outline}
+      />
+      <rect
+        x="128"
+        y="64"
+        width="64"
+        height="84"
+        rx="4"
+        fill={surface}
+        {...outline}
+      />
+      <path d="M160 64V32" fill="none" {...outline} />
+      <path d="M160 32H188V48H160Z" fill={accent} {...outline} />
+      <circle cx="160" cy="84" r="9" {...detail} />
+      <path d="M148 148V116H172V148" fill={soft} {...outline} />
+      <path
+        d="M86 108H98V124H86ZM106 108H118V124H106ZM202 108H214V124H202ZM222 108H234V124H222Z"
+        {...detail}
+        fill={surface}
+      />
+    </>
+  ),
+
+  // A pay slip with the part you keep torn off below the deductions.
+  "take-home-pay": (
+    <>
+      <rect
+        x="76"
+        y="32"
+        width="168"
+        height="54"
+        rx="4"
+        fill={surface}
+        {...outline}
+      />
+      <path
+        d="M92 47H148M208 47H228M92 59H136M208 59H228M92 71H156M208 71H228"
+        {...detail}
+      />
+      <rect
+        x="76"
+        y="98"
+        width="168"
+        height="50"
+        rx="4"
+        fill={soft}
+        {...outline}
+      />
+      <circle cx="106" cy="123" r="16" fill={surface} {...outline} />
+      <text x="106" y="129" fontSize="18" fill={accent} {...figure}>
+        ¥
+      </text>
+      <rect x="138" y="114" width="90" height="18" rx="3" fill={accent} />
+    </>
+  ),
+
   // A house on a fixed rate: the roof and door carry the accent.
   mortgage: (
     <>
@@ -402,6 +486,20 @@ export const financeOperationPaths: Record<string, ReactNode> = {
   // A company building: the employer's own insurer.
   "union-monthly": (
     <path d="M5 20.5V4h9v16.5M14 10h5v10.5M3 20.5h18M8 8h3M8 12h3M8 16h3" />
+  ),
+  // Steps going up: higher brackets, higher rates.
+  "income-tax-year": <path d="M4 20V16h4v-4h4V8h4V4h4v16z" />,
+  // A town hall under its flag.
+  "resident-tax-year": (
+    <path d="M4 20.5V12h16v8.5M3 20.5h18M12 12V3.5h5v4h-5M10 20.5v-4h4v4" />
+  ),
+  // A pay envelope under a health shield's cross.
+  "kyokai-year": (
+    <path d="M3.5 11h17v9.5h-17zM3.5 11l8.5 5.5 8.5-5.5M12 3v5M9.5 5.5h5" />
+  ),
+  // A pay envelope in front of a company building.
+  "union-year": (
+    <path d="M3.5 13h17v7.5h-17zM3.5 13l8.5 4.5 8.5-4.5M8 10V3.5h8V10M11 6.5h2" />
   ),
   // Balance stepping down to zero.
   amortize: <path d="M4 4v16h16M7 7h3v4h3v4h4v3" />,

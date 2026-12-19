@@ -41,6 +41,9 @@ export const seoTitles = {
   "earthwork-volume": "Earthwork calculator for cut and fill volume",
   "consumption-tax": "Japanese consumption tax calculator",
   "social-insurance": "Japanese social insurance premium calculator",
+  "japan-income-tax": "Japanese income tax calculator for employees",
+  "resident-tax": "Japanese resident tax calculator for employees",
+  "take-home-pay": "Japanese take-home pay calculator with bonuses",
   "business-days": "Japanese business day calculator with holidays",
   macros: "Macro calculator: protein, carbs and fat in grams",
   "margin-markup": "Margin and markup calculator: profit margin vs markup",
@@ -160,6 +163,12 @@ export const metaDescriptions = {
     "Add Japanese consumption tax to a price or take it out, at the 10%, 8% or 1% rate and with your choice of rounding. Free, with steps shown.",
   "social-insurance":
     "Estimate health, care, pension and employment insurance withheld from monthly pay or a bonus in Japan, by prefecture and age. Free, steps shown.",
+  "japan-income-tax":
+    "Estimate a year's Japanese income tax from your pay, social insurance, spouse and dependents, with each deduction and the tax rate shown. Free.",
+  "resident-tax":
+    "Estimate a year's Japanese resident tax from last year's pay, social insurance and family, split into its city and prefecture parts. Free.",
+  "take-home-pay":
+    "Estimate yearly take-home pay in Japan from monthly pay and bonuses, after social insurance, income tax and resident tax. Free, steps shown.",
   "business-days":
     "Count business days in Japan between two dates, or find the date some business days later, with national holidays included. Free and instant.",
   macros:

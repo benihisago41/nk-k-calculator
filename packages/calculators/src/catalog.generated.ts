@@ -364,6 +364,17 @@ export const calculatorCatalog = [
     ]
   },
   {
+    "id": "japan-income-tax",
+    "slug": "japan-income-tax",
+    "category": "finance",
+    "titleKey": "calculator.japan-income-tax.title",
+    "descriptionKey": "calculator.japan-income-tax.description",
+    "searchKeys": [
+      "calculator.japan-income-tax.title",
+      "calculator.japan-income-tax.search"
+    ]
+  },
+  {
     "id": "length",
     "slug": "length",
     "category": "units",
@@ -584,6 +595,17 @@ export const calculatorCatalog = [
     ]
   },
   {
+    "id": "resident-tax",
+    "slug": "resident-tax",
+    "category": "finance",
+    "titleKey": "calculator.resident-tax.title",
+    "descriptionKey": "calculator.resident-tax.description",
+    "searchKeys": [
+      "calculator.resident-tax.title",
+      "calculator.resident-tax.search"
+    ]
+  },
+  {
     "id": "retirement",
     "slug": "retirement",
     "category": "finance",
@@ -713,6 +735,17 @@ export const calculatorCatalog = [
     "searchKeys": [
       "calculator.steel-weight.title",
       "calculator.steel-weight.search"
+    ]
+  },
+  {
+    "id": "take-home-pay",
+    "slug": "take-home-pay",
+    "category": "finance",
+    "titleKey": "calculator.take-home-pay.title",
+    "descriptionKey": "calculator.take-home-pay.description",
+    "searchKeys": [
+      "calculator.take-home-pay.title",
+      "calculator.take-home-pay.search"
     ]
   },
   {
@@ -1326,6 +1359,21 @@ export const inputSchemas = {
       ]
     }
   },
+  "japan-income-tax": {
+    "version": 1,
+    "operations": {
+      "income-tax-year": [
+        "pay",
+        "insurance",
+        "spouse",
+        "under16",
+        "from16",
+        "from19",
+        "from23",
+        "other"
+      ]
+    }
+  },
   "length": {
     "version": 1,
     "operations": {
@@ -1601,6 +1649,21 @@ export const inputSchemas = {
       ]
     }
   },
+  "resident-tax": {
+    "version": 1,
+    "operations": {
+      "resident-tax-year": [
+        "pay",
+        "insurance",
+        "spouse",
+        "under16",
+        "from16",
+        "from19",
+        "from23",
+        "other"
+      ]
+    }
+  },
   "retirement": {
     "version": 1,
     "operations": {
@@ -1769,6 +1832,37 @@ export const inputSchemas = {
         "wall",
         "length",
         "quantity"
+      ]
+    }
+  },
+  "take-home-pay": {
+    "version": 1,
+    "operations": {
+      "kyokai-year": [
+        "monthly",
+        "bonus",
+        "times",
+        "prefecture",
+        "age",
+        "business",
+        "spouse",
+        "under16",
+        "from16",
+        "from19",
+        "from23"
+      ],
+      "union-year": [
+        "monthly",
+        "bonus",
+        "times",
+        "healthRate",
+        "careRate",
+        "business",
+        "spouse",
+        "under16",
+        "from16",
+        "from19",
+        "from23"
       ]
     }
   },

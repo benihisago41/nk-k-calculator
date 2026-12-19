@@ -1,0 +1,24 @@
+{
+  "id": "japan-income-tax",
+  "slug": "japan-income-tax",
+  "category": "finance",
+  "titleKey": "calculator.japan-income-tax.title",
+  "descriptionKey": "calculator.japan-income-tax.description",
+  "searchKeys": [
+    "calculator.japan-income-tax.title",
+    "calculator.japan-income-tax.search"
+  ],
+  "inputSchemaVersion": 1,
+  "operations": {
+    "income-tax-year": [
+      "pay",
+      "insurance",
+      "spouse",
+      "under16",
+      "from16",
+      "from19",
+      "from23",
+      "other"
+    ]
+  }
+}

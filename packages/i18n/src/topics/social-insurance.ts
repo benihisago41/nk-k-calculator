@@ -8,11 +8,6 @@ export const messages = {
   "social-insurance.field.monthly":
     "Monthly pay before deductions, with commuting allowance",
   "social-insurance.field.bonus": "Bonus before deductions, one payment",
-  "social-insurance.field.prefecture": "Prefecture of your insurer's branch",
-  "social-insurance.field.age": "Age",
-  "social-insurance.field.business": "Type of business",
-  "social-insurance.field.healthRate": "Your health insurance rate",
-  "social-insurance.field.careRate": "Your care insurance rate, 0 if none",
   "social-insurance.answer.kyokai-monthly":
     "Your share for one month (estimate)",
   "social-insurance.answer.kyokai-bonus": "Your share of one bonus (estimate)",
