@@ -12,8 +12,10 @@ import {
 import {
   parseUsdCents,
   roundUsdToCents,
+  usdCentsToDecimal,
   usdCentsToString,
 } from "../numeric/money";
+import { regional } from "../numeric/region";
 
 type Dec = InstanceType<typeof DecimalValue>;
 
@@ -40,7 +42,7 @@ export const MAX_GROUP_PEOPLE = 10000;
 const attendees: FieldDescriptor = {
   id: "attendees",
   labelKey: "meeting-cost.field.attendees",
-  defaultValue: "1x160000;5x120000",
+  defaultValue: regional("1x160000;5x120000", "1x8000000;5x5000000"),
   input: "text",
 };
 const overhead: FieldDescriptor = {
@@ -141,7 +143,7 @@ export const operationDescriptors = {
         labelKey: "meeting-cost.field.budget",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "500",
+        defaultValue: regional("500", "50000"),
         input: "decimal",
       },
       overhead,
@@ -405,7 +407,7 @@ export function calculate(input: Input): Outcome {
   const answer = usdCentsToString(answerCents);
   // A year is the settled meeting repeated, so the yearly figure is exact cents.
   const yearlyCents = answerCents * BigInt(meetingsPerYear[frequency]);
-  const yearly = usd(new DecimalValue(yearlyCents.toString()).div(100));
+  const yearly = usd(usdCentsToDecimal(yearlyCents));
   const monthly = usd(new DecimalValue(yearlyCents.toString()).div(1200));
   const meetingPart = usd(roomMinuteExact.mul(minutes));
   const refocusPart = usd(roomMinuteExact.mul(refocus));

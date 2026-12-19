@@ -1,3 +1,4 @@
+import { forRegion } from "../region";
 import type { Lesson } from "../schema";
 
 const meeting = {
@@ -6,7 +7,7 @@ const meeting = {
   refocus: "0",
 };
 
-export const lesson: Lesson = {
+const base: Lesson = {
   calculatorId: "meeting-cost",
   blocks: [
     {
@@ -159,3 +160,16 @@ export const lesson: Lesson = {
     { id: "related-salary", kind: "related", calculatorId: "salary" },
   ],
 };
+
+export const lesson = forRegion(base, {
+  "example-1": { inputs: { attendees: "6x4500000" }, expected: "16875" },
+  "example-2": {
+    inputs: { attendees: "1x7200000;4x6000000" },
+    expected: "12500",
+  },
+  "example-3": { inputs: { attendees: "2x2600000" }, expected: "625" },
+  "example-4": {
+    inputs: { attendees: "8x5200000", budget: "50000" },
+    expected: "107",
+  },
+});

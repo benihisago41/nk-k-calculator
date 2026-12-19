@@ -7,11 +7,14 @@ import {
   normalizeActivePacks,
   PACK_STORAGE_KEY,
 } from "../../calculators/src/runtime/packs";
-import { en } from "../../i18n/src/en";
+import { catalogMessages } from "../../i18n/src/en";
 import { ui } from "../../i18n/src/ui";
 import { PackIcon } from "./components/pack-icon";
 
-const messages: Readonly<Record<string, string>> = { ...en, ...ui };
+const messages: Readonly<Record<string, string>> = {
+  ...catalogMessages,
+  ...ui,
+};
 export { allPackIds };
 export const packLabel = (key: string) => messages[key] ?? key;
 

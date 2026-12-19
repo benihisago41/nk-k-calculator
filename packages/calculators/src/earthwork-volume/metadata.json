@@ -1,0 +1,18 @@
+{
+  "id": "earthwork-volume",
+  "slug": "earthwork-volume",
+  "category": "construction",
+  "titleKey": "calculator.earthwork-volume.title",
+  "descriptionKey": "calculator.earthwork-volume.description",
+  "searchKeys": [
+    "calculator.earthwork-volume.title",
+    "calculator.earthwork-volume.search"
+  ],
+  "inputSchemaVersion": 1,
+  "operations": {
+    "average-end-area": ["area1", "area2", "distance"],
+    "loose-volume": ["bank", "looseFactor"],
+    "compacted-volume": ["bank", "compactFactor"],
+    "bank-for-fill": ["fill", "compactFactor"]
+  }
+}

@@ -13,6 +13,7 @@ import {
   roundUsdToCents,
   usdCentsToString,
 } from "../numeric/money";
+import { regional } from "../numeric/region";
 export type Input = {
   operation: "project";
   balance: string;
@@ -30,7 +31,7 @@ export const operationDescriptors = {
         labelKey: "retirement.field.balance",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "25000",
+        defaultValue: regional("25000", "3000000"),
         input: "decimal",
       },
       {
@@ -38,7 +39,7 @@ export const operationDescriptors = {
         labelKey: "retirement.field.contribution",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "6000",
+        defaultValue: regional("6000", "600000"),
         input: "decimal",
       },
       {
@@ -46,7 +47,7 @@ export const operationDescriptors = {
         labelKey: "retirement.field.annualRate",
         unitKey: "unit.percent",
         sign: "nonnegative",
-        defaultValue: "6",
+        defaultValue: regional("6", "3"),
         input: "decimal",
       },
       {

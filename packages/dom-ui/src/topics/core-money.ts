@@ -2,7 +2,10 @@ import type {
   WorkingArgument,
   WorkingStep,
 } from "../../../calculators/src/contracts";
-import { parseUsdCents } from "../../../calculators/src/numeric/money";
+import {
+  moneyCurrency,
+  parseUsdCents,
+} from "../../../calculators/src/numeric/money";
 import { formatDecimal, renderWorkingStep } from "../../../i18n/src/en";
 import type { ExamplePresenter } from "../example-presentation";
 import { messageText } from "../lesson-text";
@@ -15,6 +18,13 @@ import type { TopicAdapter } from "../topic";
  */
 export function formatUsdCents(cents: string | bigint, locale: string): string {
   const value = BigInt(cents);
+  if (moneyCurrency === "JPY") {
+    // Intl writes a full-width "￥" for ja-JP; every other amount uses "¥".
+    const yen = new Intl.NumberFormat(locale).format(
+      value < 0n ? -value : value,
+    );
+    return `${value < 0n ? "−" : ""}¥${yen}`;
+  }
   const negative = value < 0n;
   const absolute = negative ? -value : value;
   const fraction = (absolute % 100n).toString().padStart(2, "0");

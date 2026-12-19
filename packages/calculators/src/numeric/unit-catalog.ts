@@ -64,6 +64,13 @@ export const baseUnits = [
     factor: "1609.344",
   },
   {
+    id: "shaku",
+    dimension: "length",
+    labelKey: "unit-conversion.unit.shaku",
+    factor: "10",
+    denominator: "33",
+  },
+  {
     id: "mg",
     dimension: "mass",
     labelKey: "unit-conversion.unit.mg",
@@ -143,6 +150,20 @@ export const baseUnits = [
     dimension: "area",
     labelKey: "unit-conversion.unit.hectare",
     factor: "10000",
+  },
+  {
+    id: "tsubo",
+    dimension: "area",
+    labelKey: "unit-conversion.unit.tsubo",
+    factor: "400",
+    denominator: "121",
+  },
+  // The smallest mat Japanese property advertising may count as one tatami.
+  {
+    id: "tatami",
+    dimension: "area",
+    labelKey: "unit-conversion.unit.tatami",
+    factor: "1.62",
   },
   {
     id: "ml",
@@ -288,6 +309,18 @@ export const unitCatalog: readonly Unit[] = [
     dimension: "volume",
     labelKey: "unit-conversion.unit.metric-cup",
     factor: "0.00025",
+  },
+  {
+    id: "japanese-cup",
+    dimension: "volume",
+    labelKey: "unit-conversion.unit.japanese-cup",
+    factor: "0.0002",
+  },
+  {
+    id: "japanese-go",
+    dimension: "volume",
+    labelKey: "unit-conversion.unit.japanese-go",
+    factor: "0.00018",
   },
   {
     id: "metric-teaspoon",

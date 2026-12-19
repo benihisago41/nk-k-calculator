@@ -10,6 +10,9 @@ import {
   operationIconIds,
 } from "../packages/dom-ui/src/components/art";
 import { en } from "../packages/i18n/src/en";
+import { ja } from "../packages/i18n/src/ja/catalog";
+import { topicMessageImports as japaneseTopicMessageImports } from "../packages/i18n/src/ja/topics/index.generated";
+import { jaUi } from "../packages/i18n/src/ja/ui";
 import { defaultLocale, supportedLocales } from "../packages/i18n/src/locales";
 import { topicMessageImports } from "../packages/i18n/src/topics/index.generated";
 import { ui } from "../packages/i18n/src/ui";
@@ -44,7 +47,7 @@ const sourceFiles = (
   )
 ).flat();
 
-const [lessons, engines, topics] = await Promise.all([
+const [lessons, engines, topics, japaneseTopics] = await Promise.all([
   Promise.all(
     Object.entries(lessonImports).map(
       async ([id, load]) => [id, (await load()).lesson] as const,
@@ -64,6 +67,11 @@ const [lessons, engines, topics] = await Promise.all([
   ),
   Promise.all(
     Object.entries(topicMessageImports).map(
+      async ([id, load]) => [id, (await load()).messages] as const,
+    ),
+  ),
+  Promise.all(
+    Object.entries(japaneseTopicMessageImports).map(
       async ([id, load]) => [id, (await load()).messages] as const,
     ),
   ),
@@ -100,10 +108,48 @@ errors.push(
     supportedLocales,
     catalogs: {
       [defaultLocale]: { ui, catalog: en, topics: Object.fromEntries(topics) },
+      ja: { ui: jaUi, catalog: ja, topics: Object.fromEntries(japaneseTopics) },
     },
   }),
   ...findHardcodedUiStrings(sourceFiles),
 );
+
+const placeholders = (text: string) =>
+  [...text.matchAll(/\{([A-Za-z][A-Za-z0-9_.-]*)\}/g)]
+    .map((match) => match[1])
+    .sort()
+    .join("|");
+
+function checkJapaneseMessages(
+  label: string,
+  english: Readonly<Record<string, string>>,
+  japanese: Readonly<Record<string, string>>,
+) {
+  for (const key of Object.keys(english)) {
+    const original = english[key];
+    const translated = japanese[key];
+    if (original === undefined || translated === undefined) continue;
+    if (!translated.trim())
+      errors.push(`${label}: empty Japanese message ${key}`);
+    if (placeholders(original) !== placeholders(translated))
+      errors.push(`${label}: Japanese placeholder mismatch ${key}`);
+    // Formula notation and unit symbols may remain unchanged, but prose may not.
+    if (
+      original === translated &&
+      /[A-Za-z]{3,}(?:\s+[A-Za-z]{2,}){3,}/.test(original)
+    )
+      errors.push(`${label}: untranslated English prose ${key}`);
+  }
+  for (const key of Object.keys(japanese))
+    if (!(key in english))
+      errors.push(`${label}: unexpected Japanese key ${key}`);
+}
+
+checkJapaneseMessages("catalog", en, ja);
+checkJapaneseMessages("interface", ui, jaUi);
+const jaTopicsById = Object.fromEntries(japaneseTopics);
+for (const [id, english] of topics)
+  checkJapaneseMessages(id, english, jaTopicsById[id] ?? {});
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;

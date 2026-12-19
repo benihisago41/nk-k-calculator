@@ -1,6 +1,7 @@
+import { forRegion } from "../region";
 import type { Lesson } from "../schema";
 
-export const lesson: Lesson = {
+const base: Lesson = {
   calculatorId: "loan-payments",
   blocks: [
     {
@@ -114,3 +115,12 @@ export const lesson: Lesson = {
     { id: "related-percentage", kind: "related", calculatorId: "percentage" },
   ],
 };
+
+export const lesson = forRegion(base, {
+  "example-zero-rate": { inputs: { principal: "10000" }, expected: "10000" },
+  "example-one-month": { inputs: { principal: "100000" }, expected: "101000" },
+  "example-amortization": {
+    inputs: { principal: "1000000" },
+    expected: "1066186",
+  },
+});

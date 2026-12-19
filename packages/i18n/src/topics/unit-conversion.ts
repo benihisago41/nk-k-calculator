@@ -24,6 +24,9 @@ const unitNames = {
   ft2: ["Square foot (ft²)", "ft²"],
   acre: ["Acre (ac)", "ac"],
   hectare: ["Hectare (ha)", "ha"],
+  shaku: ["Shaku, Japan (10/33 m)", "shaku"],
+  tsubo: ["Tsubo, Japan (400/121 m²)", "tsubo"],
+  tatami: ["Tatami mat, Japan (1.62 m²)", "mats"],
   ml: ["Millilitre (mL)", "mL"],
   l: ["Litre (L)", "L"],
   m3: ["Cubic metre (m³)", "m³"],
@@ -122,7 +125,7 @@ export const messages = {
     "No. A US liquid gallon is exactly 3.785411784 litres, while an Imperial gallon is exactly 4.54609 litres. Select the labeled system rather than relying on the word gallon alone.",
   "lesson.unit-conversion.sources.title": "Standards and references",
   "lesson.unit-conversion.sources.body":
-    "SI base-unit definitions and prefixes: NIST, The International System of Units (SI), https://www.nist.gov/pml/owm/metric-si/si-units. Inch, pound, US gallon, and Imperial gallon factors follow exact international definitions documented by NIST Special Publication 811, https://www.nist.gov/pml/special-publication-811. The acre factor is 4,046.8564224 m². Unit factors are encoded as decimal constants and these independent values are covered by engine fixtures.",
+    "SI base-unit definitions and prefixes: NIST, The International System of Units (SI), https://www.nist.gov/pml/owm/metric-si/si-units. Inch, pound, US gallon, and Imperial gallon factors follow exact international definitions documented by NIST Special Publication 811, https://www.nist.gov/pml/special-publication-811. The acre factor is 4,046.8564224 m². One shaku is 10/33 m and one tsubo is 400/121 m². Tatami sizes vary by region; 1.62 m² is the smallest size Japanese property advertising may count as one mat, https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2019/02/h_sekoukisoku.pdf . Unit factors are encoded as decimal constants and these independent values are covered by engine fixtures.",
   "unit-conversion.dimension.length": "Length",
   "unit-conversion.dimension.mass": "Mass",
   "unit-conversion.dimension.temperature": "Temperature",

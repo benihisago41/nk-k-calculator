@@ -1,13 +1,16 @@
 import { calculatorCatalog, packCatalog } from "@open-calculators/calculators";
-import { en } from "@open-calculators/i18n";
+import { catalogMessages } from "@open-calculators/i18n";
 import { ui } from "@open-calculators/i18n/ui";
 import type { APIRoute } from "astro";
 
-const messages: Readonly<Record<string, string>> = { ...en, ...ui };
+const messages: Readonly<Record<string, string>> = {
+  ...catalogMessages,
+  ...ui,
+};
 
 /** llms.txt: a plain index of every calculator for language-model tools. */
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL("https://librecalculator.com");
+  const base = site ?? new URL("http://localhost:4321");
   const link = (path: string) => new URL(path, base).href;
   const sections = packCatalog.map((pack) => {
     const ids = new Set<string>(pack.calculatorIds);

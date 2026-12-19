@@ -12,7 +12,9 @@ export const packCatalog = [
       "flooring",
       "roofing",
       "tile",
-      "lumber"
+      "lumber",
+      "steel-weight",
+      "earthwork-volume"
     ],
     "default": false
   },
@@ -60,6 +62,7 @@ export const packCatalog = [
     "calculatorIds": [
       "age",
       "date-difference",
+      "business-days",
       "countdown",
       "work-hours",
       "time-zone"
@@ -87,6 +90,7 @@ export const packCatalog = [
     "titleKey": "ui.pack.finance.title",
     "descriptionKey": "ui.pack.finance.description",
     "calculatorIds": [
+      "consumption-tax",
       "mortgage",
       "savings",
       "roi",
@@ -202,6 +206,8 @@ export const calculatorPacks = {
   "roofing": "construction",
   "tile": "construction",
   "lumber": "construction",
+  "steel-weight": "construction",
+  "earthwork-volume": "construction",
   "recipe-scaling": "cooking",
   "cup-gram-conversion": "cooking",
   "oven-temperature": "cooking",
@@ -219,6 +225,7 @@ export const calculatorPacks = {
   "tip-splitting": "core",
   "age": "date-time",
   "date-difference": "date-time",
+  "business-days": "date-time",
   "countdown": "date-time",
   "work-hours": "date-time",
   "time-zone": "date-time",
@@ -226,6 +233,7 @@ export const calculatorPacks = {
   "grade": "education",
   "final-grade": "education",
   "test-score": "education",
+  "consumption-tax": "finance",
   "mortgage": "finance",
   "savings": "finance",
   "roi": "finance",

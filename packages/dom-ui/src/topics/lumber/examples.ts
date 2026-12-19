@@ -16,7 +16,7 @@ export const presentExample: ExamplePresenter = (example, locale, messages) => {
       label: messageText(messages, f.labelKey),
       value: formatDecimal(example.inputs[f.id] ?? "", locale),
     })),
-    answer: `${formatDecimal(output.result.answer.value, locale)} ${messageText(messages, "lumber.answer.unit")}`,
+    answer: `${formatDecimal(output.result.answer.value, locale)} ${messageText(messages, `lumber.answer.${output.result.operation}`)}`,
     working: output.result.working.map((step) =>
       renderWorkingStep(step, { locale, messages }),
     ),

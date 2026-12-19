@@ -39,12 +39,20 @@ export function ConstructionTopic<
   digits,
   unit,
   visual,
+  renderStep,
   ...props
 }: TopicViewProps & {
+  /** Replaces the full-precision working line, for steps with long decimals. */
+  renderStep?: (step: WorkingStep) => string;
   adapter: TopicAdapter<R, E>;
-  digits: number;
+  /** Decimal places of the answer, fixed or chosen by operation. */
+  digits: number | ((result: R) => number);
   /** Unit text placed after the answer, chosen for the displayed value. */
-  unit: (value: string, msg: ConstructionVisualContext<R>["msg"]) => string;
+  unit: (
+    value: string,
+    msg: ConstructionVisualContext<R>["msg"],
+    result: R,
+  ) => string;
   visual: (context: ConstructionVisualContext<R>) => ReactNode;
 }) {
   const { title, description, messages, locale } = props;
@@ -53,9 +61,14 @@ export function ConstructionTopic<
     vars
       ? fillMessage(messageText(messages, key), vars)
       : messageText(messages, key);
-  const show = (value: string, d = digits) =>
+  const places = (result: R) =>
+    typeof digits === "number" ? digits : digits(result);
+  const show = (value: string, d: number) =>
     formatDecimal(value, locale, { fractionDigits: d });
-  const answerText = (value: string) => `${show(value)} ${unit(value, msg)}`;
+  const answerText = (result: R) => {
+    const { value } = result.answer;
+    return `${show(value, places(result))} ${unit(value, msg, result)}`;
+  };
   return (
     <CalculatorPanel<R, E>
       topicId={adapter.id}
@@ -69,7 +82,7 @@ export function ConstructionTopic<
       messages={messages}
       locale={locale}
       getCopyText={(e) =>
-        e.status === "ok" ? answerText(e.outcome.result.answer.value) : ""
+        e.status === "ok" ? answerText(e.outcome.result) : ""
       }
       renderAnswer={(e) => (
         <div className="oc-answer" aria-live="polite">
@@ -77,14 +90,17 @@ export function ConstructionTopic<
           <div className="oc-answer-scroll">
             <p className="oc-answer-value">
               {e.status === "ok" ? (
-                <NumText text={answerText(e.outcome.result.answer.value)} />
+                <NumText text={answerText(e.outcome.result)} />
               ) : (
                 ui["ui.answer.empty"]
               )}
             </p>
           </div>
           {e.status === "ok" &&
-          isRoundedForDisplay(e.outcome.result.answer.value, digits) ? (
+          isRoundedForDisplay(
+            e.outcome.result.answer.value,
+            places(e.outcome.result),
+          ) ? (
             <p>{ui["ui.answer.rounded"]}</p>
           ) : null}
         </div>
@@ -95,7 +111,13 @@ export function ConstructionTopic<
             <h2 className="oc-kicker">{ui["ui.working.heading"]}</h2>
             {e.outcome.result.working.map((s) => (
               <p key={s.id}>
-                <NumText text={renderWorkingStep(s, { locale, messages })} />
+                <NumText
+                  text={
+                    renderStep
+                      ? renderStep(s)
+                      : renderWorkingStep(s, { locale, messages })
+                  }
+                />
               </p>
             ))}
           </div>
@@ -103,7 +125,12 @@ export function ConstructionTopic<
       }
       renderVisual={(e) =>
         e.status === "ok"
-          ? visual({ result: e.outcome.result, show, msg, locale })
+          ? visual({
+              result: e.outcome.result,
+              show: (value, d = places(e.outcome.result)) => show(value, d),
+              msg,
+              locale,
+            })
           : null
       }
     />

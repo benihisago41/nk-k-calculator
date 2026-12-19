@@ -1,0 +1,16 @@
+{
+  "id": "business-days",
+  "slug": "business-days",
+  "category": "date-time",
+  "titleKey": "calculator.business-days.title",
+  "descriptionKey": "calculator.business-days.description",
+  "searchKeys": [
+    "calculator.business-days.title",
+    "calculator.business-days.search"
+  ],
+  "inputSchemaVersion": 1,
+  "operations": {
+    "count-business-days": ["start", "end", "yearEnd"],
+    "add-business-days": ["start", "days", "yearEnd"]
+  }
+}

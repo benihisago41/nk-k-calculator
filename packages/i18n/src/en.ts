@@ -2,6 +2,8 @@ import type {
   WorkingArgument,
   WorkingStep,
 } from "../../calculators/src/contracts";
+import { ja } from "./ja/catalog";
+import { buildLocale } from "./locales";
 
 export const en = {
   "calculator.percentage.title": "Percentage calculator",
@@ -233,10 +235,31 @@ export const en = {
   "calculator.tile.description":
     "Work out how many tiles to buy for a floor or wall from the area and tile size.",
   "calculator.tile.search": "tile tiles floor wall bathroom count",
-  "calculator.lumber.title": "Board foot calculator",
+  "calculator.lumber.title": "Lumber volume calculator",
   "calculator.lumber.description":
-    "Work out board feet of lumber from actual thickness, width, length and the number of boards.",
-  "calculator.lumber.search": "lumber board feet timber wood volume",
+    "Work out board feet or cubic metres of lumber from thickness, width, length and the number of boards.",
+  "calculator.lumber.search":
+    "lumber board feet timber wood volume cubic metres m3",
+  "calculator.steel-weight.title": "Steel weight calculator",
+  "calculator.steel-weight.description":
+    "Work out the weight of rebar, steel plate, round bar or round pipe from its size, length and quantity.",
+  "calculator.steel-weight.search":
+    "steel weight rebar deformed bar plate pipe round bar kg mass",
+  "calculator.earthwork-volume.title": "Earthwork volume calculator",
+  "calculator.earthwork-volume.description":
+    "Find cut and fill volume from two cross-sections, and convert between bank, loose and compacted soil.",
+  "calculator.earthwork-volume.search":
+    "earthwork soil volume cut fill average end area bank loose compacted swell shrink",
+  "calculator.consumption-tax.title": "Japanese consumption tax calculator",
+  "calculator.consumption-tax.description":
+    "Add Japanese consumption tax to a price or take it out, at 10%, 8% or 1%, with the rounding you choose.",
+  "calculator.consumption-tax.search":
+    "japan consumption tax vat sales tax included excluded price",
+  "calculator.business-days.title": "Japanese business day calculator",
+  "calculator.business-days.description":
+    "Count business days in Japan between two dates, or find the date a number of business days later.",
+  "calculator.business-days.search":
+    "business days working days japan holidays deadline weekdays",
   "calculator.z-score.title": "Z-score calculator",
   "calculator.z-score.description":
     "See how many standard deviations a value lies above or below the mean.",
@@ -346,6 +369,8 @@ export const en = {
 } as const;
 
 export type MessageKey = keyof typeof en;
+export const catalogMessages: Readonly<Record<MessageKey, string>> =
+  buildLocale === "ja" ? ja : en;
 export type LocaleNumberState =
   | { state: "incomplete"; raw: string }
   | {
@@ -367,32 +392,43 @@ export function parseLocaleDecimal(
   locale: string,
 ): LocaleNumberState {
   if (raw.length > 256) return { state: "invalid", raw, reason: "too-long" };
+  // Only normalize the full-width forms used by Japanese IMEs. Keep the
+  // original draft for the caller and leave separators subject to validation.
+  const input = /^ja(?:-|$)/i.test(locale)
+    ? raw
+        .replace(/[０-９＋－．，]/g, (character) =>
+          String.fromCharCode(character.charCodeAt(0) - 0xfee0),
+        )
+        .replace(/−/g, "-")
+    : raw;
   const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);
   const decimal = parts.find((part) => part.type === "decimal")?.value ?? ".";
   const group = parts.find((part) => part.type === "group")?.value;
   const incomplete =
-    raw === "" ||
-    raw === "+" ||
-    raw === "-" ||
-    raw === decimal ||
-    raw === `+${decimal}` ||
-    raw === `-${decimal}` ||
-    (raw.endsWith(decimal) &&
-      /^[+-]?\d+\.$/.test(decimal === "." ? raw : raw.replace(decimal, ".")));
+    input === "" ||
+    input === "+" ||
+    input === "-" ||
+    input === decimal ||
+    input === `+${decimal}` ||
+    input === `-${decimal}` ||
+    (input.endsWith(decimal) &&
+      /^[+-]?\d+\.$/.test(
+        decimal === "." ? input : input.replace(decimal, "."),
+      ));
   if (incomplete) return { state: "incomplete", raw };
-  if (/\s/u.test(raw) || (group && raw.includes(group)))
+  if (/\s/u.test(input) || (group && input.includes(group)))
     return { state: "invalid", raw, reason: "grouping" };
   const foreignSeparators = [".", ","].filter(
     (separator) => separator !== decimal,
   );
-  if (foreignSeparators.some((separator) => raw.includes(separator)))
+  if (foreignSeparators.some((separator) => input.includes(separator)))
     return { state: "invalid", raw, reason: "ambiguous-separator" };
   const escaped = decimal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   if (
-    !new RegExp(`^[+-]?(?:\\d+(?:${escaped}\\d*)?|${escaped}\\d+)$`).test(raw)
+    !new RegExp(`^[+-]?(?:\\d+(?:${escaped}\\d*)?|${escaped}\\d+)$`).test(input)
   )
     return { state: "invalid", raw, reason: "invalid-character" };
-  const canonicalRaw = decimal === "." ? raw : raw.replace(decimal, ".");
+  const canonicalRaw = decimal === "." ? input : input.replace(decimal, ".");
   const unsigned = canonicalRaw.replace(/^[+-]/, "");
   const [integerPart = "0", fraction = ""] = unsigned.split(".");
   const significant = `${integerPart}${fraction}`.replace(/^0+/, "");

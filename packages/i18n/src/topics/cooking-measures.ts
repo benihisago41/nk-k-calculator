@@ -15,6 +15,8 @@ export const messages = {
   "cooking-measures.unit.imperial-pint": "Imperial pints",
   "cooking-measures.unit.imperial-gallon": "Imperial gallons",
   "cooking-measures.unit.metric-cup": "Metric cups (250 mL)",
+  "cooking-measures.unit.japanese-cup": "Japanese cups (200 mL)",
+  "cooking-measures.unit.japanese-go": "Japanese rice cups, gō (180 mL)",
   "cooking-measures.unit.metric-teaspoon": "Teaspoons (5 mL)",
   "cooking-measures.unit.metric-tablespoon": "Tablespoons (15 mL)",
   "cooking-measures.unit.australian-tablespoon":
@@ -30,6 +32,8 @@ export const messages = {
   "cooking-measures.symbol.imperial-pint": "imp pt",
   "cooking-measures.symbol.imperial-gallon": "imp gal",
   "cooking-measures.symbol.metric-cup": "metric cup",
+  "cooking-measures.symbol.japanese-cup": "JP cup",
+  "cooking-measures.symbol.japanese-go": "gō",
   "cooking-measures.symbol.metric-teaspoon": "tsp",
   "cooking-measures.symbol.metric-tablespoon": "tbsp",
   "cooking-measures.symbol.australian-tablespoon": "AU tbsp",

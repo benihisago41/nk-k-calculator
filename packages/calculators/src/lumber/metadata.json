@@ -7,6 +7,7 @@
   "searchKeys": ["calculator.lumber.title", "calculator.lumber.search"],
   "inputSchemaVersion": 1,
   "operations": {
-    "board-feet": ["thickness", "width", "length", "quantity"]
+    "board-feet": ["thickness", "width", "length", "quantity"],
+    "cubic-metres": ["thickness", "width", "length", "quantity"]
   }
 }

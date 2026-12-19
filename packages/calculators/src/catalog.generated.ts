@@ -78,6 +78,17 @@ export const calculatorCatalog = [
     ]
   },
   {
+    "id": "business-days",
+    "slug": "business-days",
+    "category": "date-time",
+    "titleKey": "calculator.business-days.title",
+    "descriptionKey": "calculator.business-days.description",
+    "searchKeys": [
+      "calculator.business-days.title",
+      "calculator.business-days.search"
+    ]
+  },
+  {
     "id": "calories-per-serving",
     "slug": "calories-per-serving",
     "category": "cooking",
@@ -130,6 +141,17 @@ export const calculatorCatalog = [
     "searchKeys": [
       "calculator.confidence-interval.title",
       "calculator.confidence-interval.search"
+    ]
+  },
+  {
+    "id": "consumption-tax",
+    "slug": "consumption-tax",
+    "category": "finance",
+    "titleKey": "calculator.consumption-tax.title",
+    "descriptionKey": "calculator.consumption-tax.description",
+    "searchKeys": [
+      "calculator.consumption-tax.title",
+      "calculator.consumption-tax.search"
     ]
   },
   {
@@ -218,6 +240,17 @@ export const calculatorCatalog = [
     "searchKeys": [
       "calculator.duration.title",
       "calculator.duration.search"
+    ]
+  },
+  {
+    "id": "earthwork-volume",
+    "slug": "earthwork-volume",
+    "category": "construction",
+    "titleKey": "calculator.earthwork-volume.title",
+    "descriptionKey": "calculator.earthwork-volume.description",
+    "searchKeys": [
+      "calculator.earthwork-volume.title",
+      "calculator.earthwork-volume.search"
     ]
   },
   {
@@ -661,6 +694,17 @@ export const calculatorCatalog = [
     ]
   },
   {
+    "id": "steel-weight",
+    "slug": "steel-weight",
+    "category": "construction",
+    "titleKey": "calculator.steel-weight.title",
+    "descriptionKey": "calculator.steel-weight.description",
+    "searchKeys": [
+      "calculator.steel-weight.title",
+      "calculator.steel-weight.search"
+    ]
+  },
+  {
     "id": "tdee",
     "slug": "tdee",
     "category": "health",
@@ -901,6 +945,21 @@ export const inputSchemas = {
       ]
     }
   },
+  "business-days": {
+    "version": 1,
+    "operations": {
+      "count-business-days": [
+        "start",
+        "end",
+        "yearEnd"
+      ],
+      "add-business-days": [
+        "start",
+        "days",
+        "yearEnd"
+      ]
+    }
+  },
   "calories-per-serving": {
     "version": 1,
     "operations": {
@@ -963,6 +1022,21 @@ export const inputSchemas = {
         "sigma",
         "count",
         "critical"
+      ]
+    }
+  },
+  "consumption-tax": {
+    "version": 1,
+    "operations": {
+      "add-tax": [
+        "price",
+        "rate",
+        "rounding"
+      ],
+      "remove-tax": [
+        "price",
+        "rate",
+        "rounding"
       ]
     }
   },
@@ -1060,6 +1134,28 @@ export const inputSchemas = {
         "value",
         "source",
         "target"
+      ]
+    }
+  },
+  "earthwork-volume": {
+    "version": 1,
+    "operations": {
+      "average-end-area": [
+        "area1",
+        "area2",
+        "distance"
+      ],
+      "loose-volume": [
+        "bank",
+        "looseFactor"
+      ],
+      "compacted-volume": [
+        "bank",
+        "compactFactor"
+      ],
+      "bank-for-fill": [
+        "fill",
+        "compactFactor"
       ]
     }
   },
@@ -1243,6 +1339,12 @@ export const inputSchemas = {
     "version": 1,
     "operations": {
       "board-feet": [
+        "thickness",
+        "width",
+        "length",
+        "quantity"
+      ],
+      "cubic-metres": [
         "thickness",
         "width",
         "length",
@@ -1606,6 +1708,33 @@ export const inputSchemas = {
       ],
       "sample": [
         "values"
+      ]
+    }
+  },
+  "steel-weight": {
+    "version": 1,
+    "operations": {
+      "rebar": [
+        "size",
+        "length",
+        "quantity"
+      ],
+      "steel-plate": [
+        "thickness",
+        "width",
+        "plateLength",
+        "quantity"
+      ],
+      "round-bar": [
+        "diameter",
+        "length",
+        "quantity"
+      ],
+      "steel-pipe": [
+        "diameter",
+        "wall",
+        "length",
+        "quantity"
       ]
     }
   },

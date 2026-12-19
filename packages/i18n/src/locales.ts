@@ -1,10 +1,17 @@
-/** Locale registry. Only English ships; add a locale here and in `catalogs`. */
+/** English is retained for the existing desktop application; the Japanese web build selects ja. */
 export const defaultLocale = "en";
-export const supportedLocales = ["en"] as const;
+export const supportedLocales = ["en", "ja"] as const;
 export type Locale = (typeof supportedLocales)[number];
 
-export const localeTags: Record<Locale, string> = { en: "en-US" };
-export const localeDirections: Record<Locale, "ltr" | "rtl"> = { en: "ltr" };
+export const localeTags: Record<Locale, string> = { en: "en-US", ja: "ja-JP" };
+export const localeDirections: Record<Locale, "ltr" | "rtl"> = {
+  en: "ltr",
+  ja: "ltr",
+};
+
+declare const __OC_WEB_LOCALE__: Locale | undefined;
+export const buildLocale: Locale =
+  typeof __OC_WEB_LOCALE__ !== "undefined" ? __OC_WEB_LOCALE__ : defaultLocale;
 
 export type MessageCatalog = Readonly<Record<string, string>>;
 

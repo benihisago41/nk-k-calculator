@@ -9,10 +9,14 @@ import { DecimalValue, parseCanonicalDecimal } from "../numeric/decimal";
 import {
   calculateRegularPaymentCents,
   MAX_USD_CENTS,
+  type MoneyCurrency,
+  moneyAnswerKind,
+  moneyCurrency,
   parseUsdCents,
   settleMonthlyInterestCents,
   usdCentsToString,
 } from "../numeric/money";
+import { regional } from "../numeric/region";
 
 export type MortgageInputsByOperation = {
   amortize: {
@@ -46,33 +50,41 @@ export const operationDescriptors = {
     id: "amortize",
     labelKey: "mortgage.operation.amortize",
     fields: [
-      money("homePrice", "mortgage.field.homePrice", "400000"),
-      money("downPayment", "mortgage.field.downPayment", "80000"),
+      money(
+        "homePrice",
+        "mortgage.field.homePrice",
+        regional("400000", "40000000"),
+      ),
+      money(
+        "downPayment",
+        "mortgage.field.downPayment",
+        regional("80000", "5000000"),
+      ),
       {
         id: "annualRate",
         labelKey: "mortgage.field.annualRate",
         unitKey: "unit.percent",
         sign: "nonnegative",
-        defaultValue: "6.5",
+        defaultValue: regional("6.5", "1.5"),
         input: "decimal",
       },
       {
         id: "years",
         labelKey: "mortgage.field.years",
         unitKey: "mortgage.unit.years",
-        defaultValue: "30",
+        defaultValue: regional("30", "35"),
         input: "integer",
       },
       money(
         "propertyTax",
         "mortgage.field.propertyTax",
-        "4800",
+        regional("4800", "120000"),
         "mortgage.unit.per-year",
       ),
       money(
         "homeInsurance",
         "mortgage.field.homeInsurance",
-        "1500",
+        regional("1500", "24000"),
         "mortgage.unit.per-year",
       ),
       money("hoa", "mortgage.field.hoa", "0", "mortgage.unit.per-month"),
@@ -206,7 +218,11 @@ export type MortgageResult = {
   calculatorId: "mortgage";
   operation: "amortize";
   /** Total monthly payment: regular principal and interest plus monthly costs. */
-  answer: { kind: "usd-money"; currency: "USD"; cents: string };
+  answer: {
+    kind: typeof moneyAnswerKind;
+    currency: MoneyCurrency;
+    cents: string;
+  };
   homePriceCents: string;
   downPaymentCents: string;
   /** Down payment as a percentage of the home price, 50 significant digits, unsettled. */
@@ -463,8 +479,8 @@ export function calculate(
       calculatorId: "mortgage",
       operation: "amortize",
       answer: {
-        kind: "usd-money",
-        currency: "USD",
+        kind: moneyAnswerKind,
+        currency: moneyCurrency,
         cents: totalMonthlyCents.toString(),
       },
       homePriceCents: homePrice.cents.toString(),

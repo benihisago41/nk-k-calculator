@@ -10,6 +10,8 @@ import {
   type MeetingVisual,
   type Result,
 } from "../../../../calculators/src/meeting-cost";
+import { moneyCurrency } from "../../../../calculators/src/numeric/money";
+import { regional } from "../../../../calculators/src/numeric/region";
 import { formatDecimal } from "../../../../i18n/src/en";
 import { ui } from "../../../../i18n/src/ui";
 import { CalculatorPanel } from "../../components/calculator";
@@ -25,6 +27,7 @@ import {
 } from "../../components/viz";
 import type { Evaluation } from "../../evaluate";
 import { messageText } from "../../lesson-text";
+import { currencySymbol } from "../../number-input";
 import { useCalculator } from "../../use-calculator";
 import type { TopicViewProps } from "../../view-contract";
 import { renderFinanceWorking } from "../finance-format";
@@ -35,7 +38,12 @@ import { answerText } from "./format";
 
 const LENGTHS = ["15", "25", "30", "45", "60", "90"];
 const REFOCUS = ["0", "5", "10", "15", "25"];
-const BUDGETS = ["100", "250", "500", "1000", "5000"];
+const BUDGETS = regional(
+  ["100", "250", "500", "1000", "5000"],
+  ["10000", "30000", "50000", "100000", "500000"],
+);
+/** Decimal places of the live ticker: cents, or whole yen. */
+const TICKER_DIGITS = moneyCurrency === "JPY" ? 0 : 2;
 const OVERHEADS = ["1", "1.25", "1.3", "1.4", "1.5"];
 /** Paid hours a year for common full-time weeks, over 52 paid weeks. */
 const WEEKS = [
@@ -146,7 +154,9 @@ export default function View(props: TopicViewProps) {
             onChange={set(id)}
             error={error}
             options={BUDGETS.map((value) => ({ value, label: f.usd(value) }))}
-            custom={custom(id, label, error !== null, { prefix: "$" })}
+            custom={custom(id, label, error !== null, {
+              prefix: currencySymbol,
+            })}
           />
         );
       case "overhead": {
@@ -351,7 +361,7 @@ function AttendeeEditor(props: {
               name={`attendees-salary-${n}`}
               value={row.salary}
               locale={props.locale}
-              prefix="$"
+              prefix={currencySymbol}
               invalid={props.error !== null}
               onChange={(salary) =>
                 update(index, { salary: salary.replace(/[x;]/g, "") })
@@ -658,7 +668,7 @@ function Ticker(props: Shared & { v: MeetingVisual }) {
     .map((part, i) => (i === 0 ? String(part) : String(part).padStart(2, "0")))
     .join(":");
   const spentNumber = (Number(v.roomHour) * elapsed) / 3_600_000;
-  const spent = spentNumber.toFixed(2);
+  const spent = spentNumber.toFixed(TICKER_DIGITS);
   const planned = Number(v.answer);
   const share = planned > 0 ? spentNumber / planned : 0;
   const status =
@@ -672,7 +682,7 @@ function Ticker(props: Shared & { v: MeetingVisual }) {
             answer: f.usd(v.answer),
           })
         : fillMessage(m("meeting-cost.ticker.over"), {
-            over: f.usd((spentNumber - planned).toFixed(2)),
+            over: f.usd((spentNumber - planned).toFixed(TICKER_DIGITS)),
             answer: f.usd(v.answer),
           });
 

@@ -16,7 +16,7 @@ const paragraphs = ["1", "2", "3"] as const;
     {paragraphs.map((key) => <p>{ui[`ui.about.letter.${key}`]}</p>)}
     <p class="oc-letter-signature">{ui["ui.about.signature"]}</p>
     <nav class="oc-letter-links">
-      <a href={`${repository}/issues/new`} rel="noopener">{ui["ui.about.contact"]} →</a>
+      <a href={repository} rel="noopener">{ui["ui.about.contact"]} →</a>
       <a href="/help/">{ui["ui.creator.cta"]} →</a>
     </nav>
   </main></div>

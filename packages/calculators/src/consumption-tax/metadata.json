@@ -1,0 +1,16 @@
+{
+  "id": "consumption-tax",
+  "slug": "consumption-tax",
+  "category": "finance",
+  "titleKey": "calculator.consumption-tax.title",
+  "descriptionKey": "calculator.consumption-tax.description",
+  "searchKeys": [
+    "calculator.consumption-tax.title",
+    "calculator.consumption-tax.search"
+  ],
+  "inputSchemaVersion": 1,
+  "operations": {
+    "add-tax": ["price", "rate", "rounding"],
+    "remove-tax": ["price", "rate", "rounding"]
+  }
+}

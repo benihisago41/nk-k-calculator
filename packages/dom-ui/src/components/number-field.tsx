@@ -44,6 +44,8 @@ export function NumberField(props: {
   const caret = useRef<number | null>(null);
   const pointer = useRef(false);
   const [, rerender] = useState(0);
+  // Text while an IME is converting; it is cleaned only once it is confirmed.
+  const [composing, setComposing] = useState<string | null>(null);
   const options = { integer: integer ?? false };
 
   // Restore the caret after the formatted value is committed.
@@ -61,7 +63,15 @@ export function NumberField(props: {
     else rerender((tick) => tick + 1); // rejected input: snap back
   };
 
+  const commitText = (element: HTMLInputElement) => {
+    const raw = element.value;
+    const before = coreCount(raw, element.selectionStart ?? raw.length, marks);
+    const next = cleanDraft(raw, marks, options);
+    commit(next, Math.min(before, next.length));
+  };
+
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing) return;
     if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
     if (event.metaKey || event.ctrlKey) return;
     event.preventDefault();
@@ -109,7 +119,7 @@ export function NumberField(props: {
         ref={inputRef}
         id={props.id}
         name={props.name}
-        value={display}
+        value={composing ?? display}
         inputMode={integer ? "numeric" : "decimal"}
         autoComplete="off"
         autoCorrect="off"
@@ -129,15 +139,14 @@ export function NumberField(props: {
         onKeyDown={onKeyDown}
         onPaste={onPaste}
         onChange={(event) => {
-          const element = event.currentTarget;
-          const raw = element.value;
-          const before = coreCount(
-            raw,
-            element.selectionStart ?? raw.length,
-            marks,
-          );
-          const next = cleanDraft(raw, marks, options);
-          commit(next, Math.min(before, next.length));
+          if ((event.nativeEvent as InputEvent).isComposing)
+            setComposing(event.currentTarget.value);
+          else commitText(event.currentTarget);
+        }}
+        onCompositionStart={(event) => setComposing(event.currentTarget.value)}
+        onCompositionEnd={(event) => {
+          setComposing(null);
+          commitText(event.currentTarget);
         }}
       />
       {props.suffix ? (

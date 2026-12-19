@@ -30,6 +30,7 @@
       "!**/*.generated.ts",
       "!**/dist",
       "!**/.astro",
+      "!.wrangler",
       "!apps/desktop/src-tauri",
       "!**/*.astro",
       "!apps/desktop/index.html",

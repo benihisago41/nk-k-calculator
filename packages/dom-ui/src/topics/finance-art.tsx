@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { regional } from "../../../calculators/src/numeric/region";
 
 /*
  * Finance pack tiles (320x180) and operation icons (24x24). House style: accent
@@ -43,6 +44,31 @@ const ground = (
 );
 
 export const financeScenes: Record<string, ReactNode> = {
+  // A shop receipt: items, the tax line and the total.
+  "consumption-tax": (
+    <>
+      <path
+        d="M104 32H216V148L202 138L188 148L174 138L160 148L146 138L132 148L118 138L104 148Z"
+        fill={surface}
+        {...outline}
+      />
+      <path d="M120 50H170M188 50H200M120 64H158M188 64H200" {...detail} />
+      <rect
+        x="116"
+        y="76"
+        width="88"
+        height="28"
+        rx="4"
+        fill={soft}
+        {...outline}
+      />
+      <text x="160" y="97" fontSize="20" fill={ink} {...figure}>
+        10%
+      </text>
+      <rect x="116" y="114" width="88" height="12" rx="3" fill={accent} />
+    </>
+  ),
+
   // A house on a fixed rate: the roof and door carry the accent.
   mortgage: (
     <>
@@ -189,7 +215,7 @@ export const financeScenes: Record<string, ReactNode> = {
       />
       <circle cx="140" cy="103" r="15" {...detail} fill={soft} />
       <text x="140" y="110" fontSize="19" fill={accent} {...figure}>
-        $
+        {regional("$", "¥")}
       </text>
       <circle cx="234" cy="64" r="28" fill={surface} {...outline} />
       <path d="M234 48v16l11 7" fill="none" {...outline} />
@@ -245,7 +271,7 @@ export const financeScenes: Record<string, ReactNode> = {
       />
       <circle cx="206" cy="70" r="3" fill={accent} />
       <text x="239" y="76" fontSize="18" fill={accent} {...figure}>
-        $134
+        {regional("$134", "¥980")}
       </text>
     </>
   ),
@@ -322,7 +348,7 @@ export const financeScenes: Record<string, ReactNode> = {
         {...outline}
       />
       <text x="160" y="97" fontSize="21" fill={accent} {...figure}>
-        $237
+        {regional("$237", "¥23,700")}
       </text>
     </>
   ),
@@ -330,6 +356,14 @@ export const financeScenes: Record<string, ReactNode> = {
 
 /** Each operation answers a different question, so each has its own drawing. */
 export const financeOperationPaths: Record<string, ReactNode> = {
+  // Receipt with the tax added.
+  "add-tax": (
+    <path d="M4 3h11v17l-2.75-2-2.75 2-2.75-2L4 20zM7 7.5h5M7 11h3M19.5 9v6M16.5 12h6" />
+  ),
+  // Receipt with the tax taken out.
+  "remove-tax": (
+    <path d="M4 3h11v17l-2.75-2-2.75 2-2.75-2L4 20zM7 7.5h5M7 11h3M16.5 12h6" />
+  ),
   // Balance stepping down to zero.
   amortize: <path d="M4 4v16h16M7 7h3v4h3v4h4v3" />,
   // A jar with a coin going in.

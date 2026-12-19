@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { regional } from "../../../calculators/src/numeric/region";
 
 // Artwork for the "How you can help" page. Same house style as the calculator
 // tiles (docs/tile-illustrations.md): theme tokens only, flat fills, round
@@ -187,7 +188,7 @@ export function HelpHero() {
       </Block>
       <Block x={548} y={208} category="finance">
         <Glyph x={584} y={244}>
-          $
+          {regional("$", "¥")}
         </Glyph>
       </Block>
 

@@ -1,3 +1,4 @@
+import { forRegion } from "../region";
 import type { Lesson } from "../schema";
 
 const loan = {
@@ -10,7 +11,7 @@ const loan = {
   hoa: "0",
 };
 
-export const lesson: Lesson = {
+const base: Lesson = {
   calculatorId: "mortgage",
   blocks: [
     {
@@ -177,3 +178,28 @@ export const lesson: Lesson = {
     { id: "related-percentage", kind: "related", calculatorId: "percentage" },
   ],
 };
+
+const yenLoan = {
+  homePrice: "40000000",
+  downPayment: "5000000",
+  annualRate: "1.5",
+  years: "35",
+};
+
+export const lesson = forRegion(base, {
+  "example-typical": { inputs: yenLoan, expected: "107165" },
+  "example-costs": {
+    inputs: {
+      ...yenLoan,
+      propertyTax: "120000",
+      homeInsurance: "24000",
+      hoa: "20000",
+    },
+    expected: "139165",
+  },
+  "example-fifteen": {
+    inputs: { ...yenLoan, years: "25" },
+    expected: "139978",
+  },
+  "example-one-year": { inputs: { homePrice: "100000" }, expected: "8885" },
+});

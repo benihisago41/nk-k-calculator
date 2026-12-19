@@ -207,6 +207,32 @@ export const dateScenes: Record<string, ReactNode> = {
     </g>
   ),
 
+  // Three weeks with the weekends greyed out; the accent day is the deadline.
+  "business-days": (
+    <g>
+      <Sheet x={86} y={42} w={148} h={106} />
+      {[0, 1, 2].flatMap((week) =>
+        [0, 1, 2, 3, 4, 5, 6].map((day) => (
+          <rect
+            key={`day-${week}-${day}`}
+            x={97 + day * 19}
+            y={74 + week * 23}
+            width="13"
+            height="15"
+            rx="2.5"
+            fill={
+              week === 2 && day === 3
+                ? accent
+                : day === 0 || day === 6
+                  ? line
+                  : soft
+            }
+          />
+        )),
+      )}
+    </g>
+  ),
+
   // A day count on a calendar page, heading for a finish flag.
   countdown: (
     <g>
@@ -292,6 +318,20 @@ export const dateScenes: Record<string, ReactNode> = {
 };
 
 export const dateOperationPaths: Record<string, ReactNode> = {
+  // Calendar with a tick.
+  "count-business-days": (
+    <>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+      <path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-4.5" />
+    </>
+  ),
+  // Calendar with a plus.
+  "add-business-days": (
+    <>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+      <path d="M3.5 9.5h17M8 3v4M16 3v4M12 12v6M9 15h6" />
+    </>
+  ),
   // Birthday cake with one candle.
   "completed-years": (
     <>

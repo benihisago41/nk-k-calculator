@@ -1,5 +1,8 @@
+import { jaUi } from "./ja/ui";
+import { buildLocale } from "./locales";
+
 /** Interface chrome only. Calculator and lesson prose stay in topic message modules. */
-export const ui = {
+export const enUi = {
   "ui.privacy.title": "Libre Calculator desktop privacy",
   "ui.privacy.description":
     "How the Libre Calculator desktop app handles your information.",
@@ -91,6 +94,7 @@ export const ui = {
   "ui.compare.new": "New",
   "ui.section.inputs": "Inputs",
   "ui.section.result": "Result",
+  "ui.date.hint": "{era} ({weekday}), fiscal year {fiscalYear}",
   "ui.field.incomplete": "Finish entering this number.",
   "ui.field.invalid.grouping":
     "Remove grouping separators. Enter digits and a decimal mark only.",
@@ -147,7 +151,6 @@ export const ui = {
   "ui.breadcrumb.home": "Home",
   "ui.footer.about": "About",
   "ui.footer.source": "Source code on GitHub",
-  "ui.footer.issue": "Report a problem",
   "ui.creator.photoAlt": "Portrait of Tony, creator of Libre Calculator",
   "ui.creator.name": "Tony",
   "ui.creator.message":
@@ -348,4 +351,6 @@ export const ui = {
   "ui.category.education": "Education",
 } as const;
 
-export type UiKey = keyof typeof ui;
+export type UiKey = keyof typeof enUi;
+export const ui: Readonly<Record<UiKey, string>> =
+  buildLocale === "ja" ? jaUi : enUi;

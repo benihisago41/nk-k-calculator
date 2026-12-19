@@ -1,12 +1,13 @@
 import { calculatorCatalog, packCatalog } from "@open-calculators/calculators";
-import { en } from "@open-calculators/i18n";
+import { catalogMessages } from "@open-calculators/i18n";
 import { ui } from "@open-calculators/i18n/ui";
 
-const messages: Readonly<Record<string, string>> = { ...en, ...ui };
+const messages: Readonly<Record<string, string>> = {
+  ...catalogMessages,
+  ...ui,
+};
 
 export { repositoryUrl as repository } from "@open-calculators/dom-ui/catalog";
-
-import { repositoryUrl as repository } from "@open-calculators/dom-ui/catalog";
 
 /** Google's application categories, closest match per catalog category. */
 const applicationCategory: Record<string, string> = {
@@ -26,7 +27,7 @@ export function structuredData(pathname: string, site: URL) {
     name: ui["ui.app.name"],
     url: home,
     description: ui["ui.seo.home.description"],
-    inLanguage: "en",
+    inLanguage: "ja",
     publisher: { "@id": `${home}#organization` },
   };
   const organization = {
@@ -40,7 +41,6 @@ export function structuredData(pathname: string, site: URL) {
       width: 512,
       height: 512,
     },
-    sameAs: [repository],
   };
   const crumbs = (items: { name: string; path: string }[]) => ({
     "@type": "BreadcrumbList",
@@ -73,11 +73,11 @@ export function structuredData(pathname: string, site: URL) {
         image: url(`/og/${item.slug}.png`),
         applicationCategory:
           applicationCategory[item.category] ?? "UtilitiesApplication",
-        inLanguage: "en",
+        inLanguage: "ja",
         operatingSystem: "Any",
         browserRequirements: "Requires JavaScript",
         isAccessibleForFree: true,
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
         isPartOf: { "@id": `${home}#website` },
         publisher: { "@id": `${home}#organization` },
       },
@@ -105,7 +105,7 @@ export function structuredData(pathname: string, site: URL) {
       {
         "@type": "CollectionPage",
         "@id": `${url(`/packs/${pack.id}/`)}#webpage`,
-        inLanguage: "en",
+        inLanguage: "ja",
         breadcrumb: { "@id": `${url(`/packs/${pack.id}/`)}#breadcrumb` },
         name: messages[pack.titleKey] ?? pack.id,
         description: messages[pack.descriptionKey],
@@ -131,22 +131,6 @@ export function structuredData(pathname: string, site: URL) {
         },
       ]),
     );
-  }
-  if (section === "download") {
-    graph.push({
-      "@type": "SoftwareApplication",
-      "@id": `${url("/download/")}#app`,
-      name: ui["ui.app.name"],
-      description: ui["ui.download.description"],
-      url: url("/download/"),
-      downloadUrl: `${repository}/releases/latest`,
-      image: url("/download/desktop-light.webp"),
-      applicationCategory: "UtilitiesApplication",
-      operatingSystem: "macOS, Windows, Linux",
-      isAccessibleForFree: true,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      publisher: { "@id": `${home}#organization` },
-    });
   }
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
 }

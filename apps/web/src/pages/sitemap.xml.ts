@@ -2,12 +2,11 @@ import { calculatorCatalog, packCatalog } from "@open-calculators/calculators";
 import type { APIRoute } from "astro";
 
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL("https://librecalculator.com");
+  const base = site ?? new URL("http://localhost:4321");
   const paths = [
     "/",
     "/about/",
     "/help/",
-    "/download/",
     ...packCatalog.map((pack) => `/packs/${pack.id}/`),
     ...calculatorCatalog.map((item) => `/calculators/${item.slug}/`),
   ];

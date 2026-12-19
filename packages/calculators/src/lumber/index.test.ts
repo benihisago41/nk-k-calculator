@@ -32,6 +32,17 @@ test.each([
     },
     "20",
   ],
+  // 0.105 m × 0.105 m × 3 m = 0.033075 m³; twenty posts are 0.6615 m³.
+  [
+    {
+      operation: "cubic-metres",
+      thickness: "105",
+      width: "105",
+      length: "3",
+      quantity: "20",
+    },
+    "0.6615",
+  ],
 ])("independent construction fixture %j", (input, expected) => {
   const output = calculate(input as Input);
   expect(output.ok).toBe(true);
