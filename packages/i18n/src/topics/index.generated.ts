@@ -59,6 +59,7 @@ export const topicMessageImports = {
   "salary": () => import("./salary"),
   "savings": () => import("./savings"),
   "scientific": () => import("./scientific"),
+  "social-insurance": () => import("./social-insurance"),
   "speed": () => import("./speed"),
   "speed-conversion": () => import("./speed-conversion"),
   "sphere": () => import("./sphere"),

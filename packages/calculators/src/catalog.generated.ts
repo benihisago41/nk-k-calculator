@@ -650,6 +650,17 @@ export const calculatorCatalog = [
     ]
   },
   {
+    "id": "social-insurance",
+    "slug": "social-insurance",
+    "category": "finance",
+    "titleKey": "calculator.social-insurance.title",
+    "descriptionKey": "calculator.social-insurance.description",
+    "searchKeys": [
+      "calculator.social-insurance.title",
+      "calculator.social-insurance.search"
+    ]
+  },
+  {
     "id": "speed",
     "slug": "speed",
     "category": "physics",
@@ -1664,6 +1675,29 @@ export const inputSchemas = {
       ],
       "sine-degrees": [
         "value"
+      ]
+    }
+  },
+  "social-insurance": {
+    "version": 1,
+    "operations": {
+      "kyokai-monthly": [
+        "pay",
+        "prefecture",
+        "age",
+        "business"
+      ],
+      "kyokai-bonus": [
+        "pay",
+        "prefecture",
+        "age",
+        "business"
+      ],
+      "union-monthly": [
+        "pay",
+        "healthRate",
+        "careRate",
+        "business"
       ]
     }
   },

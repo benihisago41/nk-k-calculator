@@ -91,6 +91,7 @@ export const packCatalog = [
     "descriptionKey": "ui.pack.finance.description",
     "calculatorIds": [
       "consumption-tax",
+      "social-insurance",
       "mortgage",
       "savings",
       "roi",
@@ -234,6 +235,7 @@ export const calculatorPacks = {
   "final-grade": "education",
   "test-score": "education",
   "consumption-tax": "finance",
+  "social-insurance": "finance",
   "mortgage": "finance",
   "savings": "finance",
   "roi": "finance",

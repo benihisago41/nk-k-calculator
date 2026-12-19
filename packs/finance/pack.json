@@ -6,6 +6,7 @@
   "descriptionKey": "ui.pack.finance.description",
   "calculatorIds": [
     "consumption-tax",
+    "social-insurance",
     "mortgage",
     "savings",
     "roi",

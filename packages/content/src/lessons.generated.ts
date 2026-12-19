@@ -59,6 +59,7 @@ export const lessonImports = {
   "salary": () => import("./salary/index"),
   "savings": () => import("./savings/index"),
   "scientific": () => import("./scientific/index"),
+  "social-insurance": () => import("./social-insurance/index"),
   "speed": () => import("./speed/index"),
   "speed-conversion": () => import("./speed-conversion/index"),
   "sphere": () => import("./sphere/index"),
