@@ -92,8 +92,8 @@ export const tokens = {
   radius: { control: 8, panel: 16 },
   type: {
     serif:
-      '"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif',
-    sans: 'system-ui, -apple-system, "Segoe UI", sans-serif',
+      '"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Yu Mincho", "Hiragino Mincho ProN", serif',
+    sans: 'system-ui, -apple-system, "Segoe UI", "Yu Gothic UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif',
     mono: 'ui-monospace, "SF Mono", "Segoe UI Mono", Menlo, Consolas, monospace',
   },
   motionMs: 160,

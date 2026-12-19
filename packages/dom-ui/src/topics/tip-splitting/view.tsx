@@ -1,4 +1,5 @@
 import "../../../../design/src/finance.css";
+import { regional } from "../../../../calculators/src/numeric/region";
 import type {
   TipSplittingErrorCode,
   TipSplittingResult,
@@ -23,7 +24,7 @@ import { adapter as tipAdapter } from "./adapter";
 
 export type { TopicViewProps };
 
-const tipPresets = ["15", "18", "20", "25"];
+const tipPresets = regional(["15", "18", "20", "25"], ["0", "5", "10", "15"]);
 const tipMoneyArguments = [
   "subtotal",
   "tip",

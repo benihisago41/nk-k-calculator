@@ -19,7 +19,7 @@ import { messageText } from "../../lesson-text";
 import { useCalculator } from "../../use-calculator";
 import type { TopicViewProps } from "../../view-contract";
 import { adapter as discountAdapter } from "./adapter";
-import { money, PERCENT_DIGITS, percent } from "./format";
+import { MONEY_DIGITS, money, PERCENT_DIGITS, percent } from "./format";
 
 export type { TopicViewProps };
 
@@ -37,7 +37,7 @@ export default function DiscountTopicView(props: TopicViewProps) {
   const rounded = (result: DiscountResult) =>
     isRoundedForDisplay(
       result.answer.value,
-      result.operation === "discount-percent" ? PERCENT_DIGITS : 2,
+      result.operation === "discount-percent" ? PERCENT_DIGITS : MONEY_DIGITS,
     );
 
   return (

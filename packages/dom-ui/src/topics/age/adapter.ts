@@ -9,14 +9,13 @@ import type {
 } from "../../../../calculators/src/runtime/numeric-result";
 import { parseLocaleDecimal } from "../../../../i18n/src/en";
 import type { TopicAdapter } from "../../topic";
+import { parseDateField } from "../date-input";
 export const adapter: TopicAdapter<NumericResult, NumericError> = {
   id: "age",
   schemaVersion: 1,
   descriptors: operations,
   parseField(raw, locale, field) {
-    if (field.input === "text") {
-      return raw ? { state: "valid", canonical: raw } : { state: "incomplete" };
-    }
+    if (field.input === "text") return parseDateField(raw);
     return parseLocaleDecimal(raw, locale);
   },
   calculate(operation, fields) {

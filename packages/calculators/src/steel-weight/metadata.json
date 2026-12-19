@@ -1,0 +1,18 @@
+{
+  "id": "steel-weight",
+  "slug": "steel-weight",
+  "category": "construction",
+  "titleKey": "calculator.steel-weight.title",
+  "descriptionKey": "calculator.steel-weight.description",
+  "searchKeys": [
+    "calculator.steel-weight.title",
+    "calculator.steel-weight.search"
+  ],
+  "inputSchemaVersion": 1,
+  "operations": {
+    "rebar": ["size", "length", "quantity"],
+    "steel-plate": ["thickness", "width", "plateLength", "quantity"],
+    "round-bar": ["diameter", "length", "quantity"],
+    "steel-pipe": ["diameter", "wall", "length", "quantity"]
+  }
+}

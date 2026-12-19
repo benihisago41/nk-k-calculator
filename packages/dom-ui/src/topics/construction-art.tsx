@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { regional } from "../../../calculators/src/numeric/region";
 
 const accent = "var(--oc-accent)",
   soft = "var(--oc-accent-soft)",
@@ -179,7 +180,7 @@ export const constructionScenes: Record<string, ReactNode> = {
       {/* Pitch mark: run 12, rise 6. */}
       <path d="M196 64H232V82" stroke={accent} {...detail} />
       <text x="252" y="58" fill={accent} {...label}>
-        6:12
+        {regional("6:12", "5/10")}
       </text>
     </g>
   ),
@@ -252,6 +253,63 @@ export const constructionScenes: Record<string, ReactNode> = {
       {board(62, 80, 176, 22, "b3")}
     </g>
   ),
+
+  // Three deformed bars with their ribs, cut ends facing right.
+  "steel-weight": (
+    <g>
+      <line
+        x1="48"
+        y1="148"
+        x2="272"
+        y2="148"
+        stroke={line}
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      {[
+        [56, 120],
+        [72, 90],
+        [56, 60],
+      ].map(([x = 0, y = 0]) => (
+        <g key={`bar-${y}`}>
+          <rect
+            x={x}
+            y={y}
+            width="192"
+            height="26"
+            rx="13"
+            fill={soft}
+            {...outline}
+          />
+          {[0, 1, 2, 3, 4, 5, 6].map((rib) => (
+            <path
+              key={`rib-${rib}`}
+              d={`M${x + 20 + rib * 21} ${y + 20}l7 -14`}
+              stroke={accent}
+              {...detail}
+            />
+          ))}
+          <circle cx={x + 179} cy={y + 13} r="13" fill={surface} {...outline} />
+        </g>
+      ))}
+    </g>
+  ),
+
+  // An embankment between two cross-sections, with the mean section dashed.
+  "earthwork-volume": (
+    <g>
+      <path d="M48 148L84 84H148L184 148Z" fill={soft} {...outline} />
+      <path d="M84 84L192 48H234L148 84Z" fill={surface} {...outline} />
+      <path d="M148 84L234 48L270 100L184 148Z" fill={line} {...outline} />
+      <path
+        d="M138 66H191L227 124"
+        stroke={accent}
+        strokeDasharray="5 5"
+        {...detail}
+        strokeWidth="2.5"
+      />
+    </g>
+  ),
 };
 
 export const constructionOperationPaths: Record<string, ReactNode> = {
@@ -287,4 +345,53 @@ export const constructionOperationPaths: Record<string, ReactNode> = {
   "roof-area": <path d="M2.5 14L12 5l9.5 9M5 11.5V19h14v-7.5M14 7v-2.5h3.5" />,
   // Board in oblique view.
   "board-feet": <path d="M3 11l4-3h14l-4 3zM3 11v5h14v-5M17 16l4-3V8" />,
+  // A square post seen from its end.
+  "cubic-metres": (
+    <path d="M3 10h9v9H3zM3 10l8.5-5.5H21L12 10M21 4.5v9L12 19M6 13h3v3H6z" />
+  ),
+  // Deformed bar with ribs.
+  rebar: (
+    <>
+      <rect x="2.5" y="9" width="19" height="6" rx="3" />
+      <path d="M6.5 14l2-4M10.5 14l2-4M14.5 14l2-4" />
+    </>
+  ),
+  // Flat plate in oblique view.
+  "steel-plate": (
+    <path d="M2.5 14L8 7h13.5L16 14zM2.5 14v3H16v-3M16 17l5.5-7V7" />
+  ),
+  // Solid bar: filled end.
+  "round-bar": (
+    <>
+      <circle cx="6.5" cy="12" r="4" />
+      <path d="M6.5 8h11a4 4 0 0 1 0 8h-11M5 12h3" />
+    </>
+  ),
+  // Pipe: open end.
+  "steel-pipe": (
+    <>
+      <circle cx="7.5" cy="12" r="5" />
+      <circle cx="7.5" cy="12" r="2.5" />
+      <path d="M7.5 7h9a5 5 0 0 1 0 10h-9" />
+    </>
+  ),
+  // Two sections joined along their tops.
+  "average-end-area": (
+    <path d="M2.5 19l3-7h4l3 7zM13.5 11l2-5h3l3 5zM5.5 12l10-6M12.5 19l9-8" />
+  ),
+  // A loose heap with an arrow up.
+  "loose-volume": (
+    <path d="M3 20c2-6 4-8 9-8s7 2 9 8zM12 9V3M9.5 5.5L12 3l2.5 2.5" />
+  ),
+  // A flat layer under an arrow pressing down.
+  "compacted-volume": (
+    <>
+      <rect x="3" y="15" width="18" height="5" rx="1" />
+      <path d="M12 3v9M9 9l3 3 3-3M5 12h2M17 12h2" />
+    </>
+  ),
+  // A dug pit with an arrow out of it.
+  "bank-for-fill": (
+    <path d="M2.5 10H7l2 9h6l2-9h4.5M12 15V4M9.5 6.5L12 4l2.5 2.5" />
+  ),
 };

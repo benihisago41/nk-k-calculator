@@ -1,22 +1,16 @@
 ---
-import { DownloadPanel, Sidebar } from "@open-calculators/dom-ui/components";
-import { formatMessage } from "@open-calculators/i18n/locales";
+import { Sidebar } from "@open-calculators/dom-ui/components";
 import { ui } from "@open-calculators/i18n/ui";
+import { repositoryUrl } from "@open-calculators/dom-ui/catalog";
 import Base from "../layouts/Base.astro";
 ---
-<Base title={ui["ui.download.title"]} description={ui["ui.download.description"]}>
+<Base title={ui["ui.download.title"]} description={ui["ui.download.description"]} noindex>
   <div class="oc-app"><Sidebar client:load /><main class="oc-main oc-download-page" id="calculator">
     <header class="oc-home-head">
       <h1 class="oc-home-title">{ui["ui.download.heading"]}</h1>
-      <p class="oc-home-intro">
-        {formatMessage(ui["ui.download.intro"], { shortcut: ui["ui.download.shortcut"] })}
-      </p>
+      <p class="oc-home-intro">{ui["ui.download.description"]}</p>
     </header>
-    <DownloadPanel client:load>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="/download/desktop-dark.webp" />
-        <img src="/download/desktop-light.webp" width="1600" height="1000" alt={ui["ui.download.heroAlt"]} />
-      </picture>
-    </DownloadPanel>
+    <p><a href="/">{ui["ui.notFound.home"]}</a></p>
+    <p><a href={`${repositoryUrl}/releases`} rel="noopener">{ui["ui.download.unavailable"]}</a></p>
   </main></div>
 </Base>

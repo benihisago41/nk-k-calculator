@@ -1,4 +1,8 @@
 import { DecimalValue } from "../../calculators/src/numeric/decimal";
+import { moneyCurrency } from "../../calculators/src/numeric/money";
+
+/** Symbol in front of money fields: yen in the Japanese web build. */
+export const currencySymbol = moneyCurrency === "JPY" ? "¥" : "$";
 
 export type NumberMarks = { decimal: string; group: string };
 
@@ -12,6 +16,20 @@ export function numberMarks(locale: string): NumberMarks {
 
 const isDigit = (char: string) => char >= "0" && char <= "9";
 
+/**
+ * Half-width form of what a Japanese IME produces for a number: "１，２３４．５",
+ * "。" typed for a decimal point and "ー" typed for a leading minus sign.
+ */
+export function halfWidthNumber(text: string): string {
+  return text
+    .replace(/[０-９＋－．，％]/g, (char) =>
+      String.fromCharCode(char.charCodeAt(0) - 0xfee0),
+    )
+    .replace(/。/g, ".")
+    .replace(/、/g, ",")
+    .replace(/^(\s*)ー/, "$1-");
+}
+
 /** Keep only what a number draft may contain: sign, digits, one decimal mark. */
 export function cleanDraft(
   text: string,
@@ -21,7 +39,7 @@ export function cleanDraft(
   const signed = options.signed ?? true;
   let out = "";
   let hasDecimal = false;
-  for (const char of text) {
+  for (const char of halfWidthNumber(text)) {
     if (isDigit(char)) out += char;
     else if (char === marks.decimal && !options.integer && !hasDecimal) {
       hasDecimal = true;
@@ -52,7 +70,7 @@ export function coreCount(
   marks: NumberMarks,
 ): number {
   let count = 0;
-  for (const char of display.slice(0, position)) {
+  for (const char of halfWidthNumber(display.slice(0, position))) {
     if (isDigit(char) || char === marks.decimal || "-+".includes(char)) count++;
   }
   return count;
@@ -76,7 +94,7 @@ export function displayPosition(
 
 /** Turn pasted text such as "$1,234.50", "1.234,5" or "50 %" into a draft. */
 export function interpretPaste(text: string, marks: NumberMarks): string {
-  const stripped = text
+  const stripped = halfWidthNumber(text)
     .trim()
     .replace(/[\s  ']/g, "")
     .replace(/[−–]/g, "-")
@@ -130,7 +148,8 @@ export function unitAffix(
   unitText: string | undefined,
 ): { prefix?: string; suffix?: string } {
   if (!unitKey || !unitText) return {};
-  if (unitKey === "unit.usd") return { prefix: "$" };
-  const symbol = /\(([^)]+)\)\s*$/.exec(unitText)?.[1];
+  if (unitKey === "unit.usd") return { prefix: currencySymbol };
+  // Japanese messages write the symbol in full-width parentheses.
+  const symbol = /[(（]([^()（）]+)[)）]\s*$/.exec(unitText)?.[1];
   return symbol ? { suffix: symbol } : {};
 }

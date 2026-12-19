@@ -13,6 +13,7 @@ import {
   roundUsdToCents,
   usdCentsToString,
 } from "../numeric/money";
+import { regional } from "../numeric/region";
 export type Input = {
   operation: "annual-to-hourly" | "hourly-to-annual";
   pay: string;
@@ -29,7 +30,7 @@ export const operationDescriptors = {
         labelKey: "salary.field.annual",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "65000",
+        defaultValue: regional("65000", "5000000"),
         input: "decimal",
       },
       {
@@ -70,7 +71,7 @@ export const operationDescriptors = {
         labelKey: "salary.field.hourly",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "30",
+        defaultValue: regional("30", "1500"),
         input: "decimal",
       },
       {

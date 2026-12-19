@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import { plural } from "../../../i18n/src/en";
+import { buildLocale, localeTags } from "../../../i18n/src/locales";
 import { ui } from "../../../i18n/src/ui";
 import {
   type CatalogItem,
@@ -60,7 +61,7 @@ function intercept(handler: (() => void) | undefined) {
 }
 
 function countText(count: number) {
-  return plural("en-US", count, {
+  return plural(localeTags[buildLocale], count, {
     one: ui["ui.catalog.count.one"],
     other: ui["ui.catalog.count.other"],
   }).replace("{count}", String(count));
@@ -572,7 +573,7 @@ export function Sidebar(props: {
               <a href="/help/">{ui["ui.creator.cta"]} →</a>
             </div>
           </aside>
-          <SidebarDownload />
+          {buildLocale === "en" ? <SidebarDownload /> : null}
           <a
             className="oc-side-github"
             href={repositoryUrl}

@@ -1,3 +1,4 @@
+import { regional } from "../numeric/region";
 import { makeUnitPreset } from "../runtime/unit-preset";
 
 export type {
@@ -20,10 +21,12 @@ export const { operationDescriptors, operations, calculate } = makeUnitPreset(
     "imperial-pint",
     "imperial-gallon",
     "metric-cup",
+    "japanese-cup",
+    "japanese-go",
     "metric-teaspoon",
     "metric-tablespoon",
     "australian-tablespoon",
   ],
-  "us-cup",
+  regional("us-cup", "japanese-cup"),
   "ml",
 );

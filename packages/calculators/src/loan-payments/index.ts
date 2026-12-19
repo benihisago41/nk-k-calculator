@@ -9,10 +9,14 @@ import { parseCanonicalDecimal } from "../numeric/decimal";
 import {
   calculateRegularPaymentCents,
   MAX_USD_CENTS,
+  type MoneyCurrency,
+  moneyAnswerKind,
+  moneyCurrency,
   parseUsdCents,
   settleMonthlyInterestCents,
   usdCentsToString,
 } from "../numeric/money";
+import { regional } from "../numeric/region";
 
 export type LoanPaymentInputsByOperation = {
   amortize: { principal: string; annualRate: string; months: string };
@@ -27,7 +31,7 @@ export const operationDescriptors = {
         id: "principal",
         labelKey: "loan-payments.field.principal",
         unitKey: "unit.usd",
-        defaultValue: "25000.00",
+        defaultValue: regional("25000.00", "2000000"),
         input: "decimal",
         sign: "nonnegative",
       },
@@ -35,7 +39,7 @@ export const operationDescriptors = {
         id: "annualRate",
         labelKey: "loan-payments.field.annualRate",
         unitKey: "unit.percent",
-        defaultValue: "6.9",
+        defaultValue: regional("6.9", "3"),
         input: "decimal",
         sign: "nonnegative",
       },
@@ -119,7 +123,11 @@ export type LoanPaymentWorkingArguments = {
 export type LoanPaymentResult = {
   calculatorId: "loan-payments";
   operation: "amortize";
-  answer: { kind: "usd-money"; currency: "USD"; cents: string };
+  answer: {
+    kind: typeof moneyAnswerKind;
+    currency: MoneyCurrency;
+    cents: string;
+  };
   principalCents: string;
   regularPaymentCents: string;
   finalPaymentCents: string;
@@ -237,8 +245,8 @@ export function calculate(
       calculatorId: "loan-payments",
       operation: "amortize",
       answer: {
-        kind: "usd-money",
-        currency: "USD",
+        kind: moneyAnswerKind,
+        currency: moneyCurrency,
         cents: totalPaidCents.toString(),
       },
       principalCents: principal.cents.toString(),

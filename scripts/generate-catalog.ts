@@ -194,6 +194,15 @@ if (import.meta.main) {
     join(base, "packages/i18n/src/topics"),
     join(base, "packs"),
   );
+  const topicRegistry = outputs.find(
+    ({ path }) =>
+      path === join(base, "packages/i18n/src/topics/index.generated.ts"),
+  );
+  if (!topicRegistry) throw new Error("Missing generated topic registry");
+  outputs.push({
+    path: join(base, "packages/i18n/src/ja/topics/index.generated.ts"),
+    content: topicRegistry.content,
+  });
   let stale = false;
   for (const { path, content } of outputs) {
     if (process.argv.includes("--check")) {

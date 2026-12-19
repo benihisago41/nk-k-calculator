@@ -3,6 +3,19 @@ import { greatestCommonDivisor } from "./rational";
 
 export const MAX_USD_CENTS = 999_999_999_999_999_999n;
 
+export type MoneyCurrency = "USD" | "JPY";
+declare const __OC_WEB_LOCALE__: "en" | "ja" | undefined;
+
+/** A fixed monetary contract for each application build. The desktop retains USD. */
+export const moneyCurrency: MoneyCurrency =
+  typeof __OC_WEB_LOCALE__ !== "undefined" && __OC_WEB_LOCALE__ === "ja"
+    ? "JPY"
+    : "USD";
+export const moneyAnswerKind =
+  moneyCurrency === "JPY" ? "jpy-money" : "usd-money";
+export const moneyScale = (currency: MoneyCurrency): number =>
+  currency === "JPY" ? 1 : 100;
+
 export type UsdInputError =
   | "invalid-number"
   | "out-of-range"
@@ -14,9 +27,10 @@ export type UsdCentsInput =
   | { ok: true; cents: bigint; dollars: InstanceType<typeof DecimalValue> }
   | { ok: false; error: UsdInputError };
 
-/** Parse exact, nonnegative USD text into bounded integer cents without Number conversion. */
-export function parseUsdCents(
+/** Parse exact, nonnegative money into the chosen currency's integer minor units. */
+export function parseCurrencyMinorUnits(
   text: string,
+  currency: MoneyCurrency,
   options: { positive?: boolean } = {},
 ): UsdCentsInput {
   const parsed = parseCanonicalDecimal(text);
@@ -31,18 +45,35 @@ export function parseUsdCents(
   if (options.positive && parsed.value.isZero())
     return { ok: false, error: "zero" };
 
-  const exactCents = parsed.value.mul(100);
-  if (!exactCents.isInteger()) return { ok: false, error: "fractional-cent" };
-  const cents = BigInt(exactCents.toFixed(0));
+  const exactMinor = parsed.value.mul(moneyScale(currency));
+  if (!exactMinor.isInteger()) return { ok: false, error: "fractional-cent" };
+  const cents = BigInt(exactMinor.toFixed(0));
   if (cents > MAX_USD_CENTS) return { ok: false, error: "out-of-range" };
+  // The existing result property names are retained for compatibility with
+  // current calculator consumers. Values use the selected currency contract.
   return { ok: true, cents, dollars: parsed.value };
 }
 
-/** Settle a dollar-valued Decimal to bounded integer cents using half-up rounding. */
+/** Legacy entry point used by existing calculators; uses the application's currency. */
+export function parseUsdCents(
+  text: string,
+  options: { positive?: boolean } = {},
+): UsdCentsInput {
+  return parseCurrencyMinorUnits(text, moneyCurrency, options);
+}
+
+/** Settle money to bounded integer minor units using half-up rounding. */
+export function roundCurrencyToMinorUnits(
+  amount: InstanceType<typeof DecimalValue>,
+  currency: MoneyCurrency,
+): bigint | null {
+  return roundCents(amount.mul(moneyScale(currency)));
+}
+
 export function roundUsdToCents(
   dollars: InstanceType<typeof DecimalValue>,
 ): bigint | null {
-  return roundCents(dollars.mul(100));
+  return roundCurrencyToMinorUnits(dollars, moneyCurrency);
 }
 
 /** Settle a Decimal already measured in cents to bounded integer cents. */
@@ -137,7 +168,7 @@ function roundPositiveRatio(
 export function usdCentsToDecimal(
   cents: bigint,
 ): InstanceType<typeof DecimalValue> {
-  return new DecimalValue(cents.toString()).div(100);
+  return new DecimalValue(cents.toString()).div(moneyScale(moneyCurrency));
 }
 
 export function usdCentsToString(cents: bigint): string {

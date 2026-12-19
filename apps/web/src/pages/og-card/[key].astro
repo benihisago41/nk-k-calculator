@@ -5,7 +5,7 @@ import { calculatorCatalog, packCatalog } from "@open-calculators/calculators";
 import { BrandMark, CalculatorArt } from "@open-calculators/dom-ui/components";
 import { variableCss } from "@open-calculators/design/css";
 import "@open-calculators/design/ui.css";
-import { en } from "@open-calculators/i18n";
+import { catalogMessages } from "@open-calculators/i18n";
 import { ui } from "@open-calculators/i18n/ui";
 import { OG_HEIGHT, OG_WIDTH, ogKeys } from "../../og";
 
@@ -14,7 +14,7 @@ export function getStaticPaths() {
   return ogKeys.map((key) => ({ params: { key } }));
 }
 
-const messages: Readonly<Record<string, string>> = { ...en, ...ui };
+const messages: Readonly<Record<string, string>> = { ...catalogMessages, ...ui };
 const { key } = Astro.params;
 const pack = packCatalog.find((candidate) => `pack-${candidate.id}` === key);
 const item = calculatorCatalog.find((candidate) => candidate.slug === key);
@@ -47,10 +47,12 @@ const art: string[] = item
 const artCategory = (id: string) =>
   calculatorCatalog.find((candidate) => candidate.id === id)?.category ??
   category;
-const host = Astro.site?.host ?? "";
+// No address on the card until PUBLIC_SITE_URL names the real one.
+const host =
+  Astro.site && Astro.site.hostname !== "localhost" ? Astro.site.host : "";
 ---
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="ja" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />

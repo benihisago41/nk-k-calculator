@@ -27,6 +27,32 @@ export const lesson: Lesson = {
       ],
     },
     {
+      id: "formula-metric",
+      kind: "formula",
+      bodyKey: "lesson.lumber.formula.metric",
+      variables: [
+        { symbol: "V", nameKey: "lesson.lumber.variable.cubic-metres" },
+        { symbol: "T", nameKey: "lumber.field.thickness" },
+        { symbol: "W", nameKey: "lumber.field.width" },
+        { symbol: "L", nameKey: "lumber.field.length" },
+        { symbol: "n", nameKey: "lumber.field.quantity" },
+      ],
+    },
+    {
+      id: "example-4",
+      kind: "example",
+      titleKey: "lesson.lumber.example.4",
+      operation: "cubic-metres",
+      inputs: {
+        thickness: "105",
+        width: "105",
+        length: "3",
+        quantity: "20",
+      },
+      expected: "0.6615",
+      workingKey: "lumber.working.cubic-metres",
+    },
+    {
       id: "example-1",
       kind: "example",
       titleKey: "lesson.lumber.example.1",

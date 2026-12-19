@@ -10,7 +10,7 @@ Supported dimensions are length, mass, temperature, area, volume, and elapsed ti
 |---|---|
 | Length (m) | mm 0.001; cm 0.01; m 1; km 1000; in 0.0254; ft 0.3048; yd 0.9144; mi 1609.344 |
 | Mass (kg) | mg 0.000001; g 0.001; kg 1; avoirdupois oz 0.028349523125; lb 0.45359237 |
-| Area (m²) | mm² 0.000001; cm² 0.0001; m² 1; km² 1000000; in² 0.00064516; ft² 0.09290304; acre 4046.8564224; hectare 10000 |
+| Area (m²) | mm² 0.000001; cm² 0.0001; m² 1; km² 1000000; in² 0.00064516; ft² 0.09290304; acre 4046.8564224; hectare 10000; tsubo 400/121; tatami 1.62 (smallest mat Japanese property advertising may count) |
 | Volume (m³) | mL 0.000001; L 0.001; m³ 1; US fl oz 0.0000295735295625; US cup 0.0002365882365; US pint 0.000473176473; US quart 0.000946352946; US gallon 0.003785411784; Imperial fl oz 0.0000284130625; Imperial pint 0.00056826125; Imperial gallon 0.00454609 |
 | Time (s) | ms 0.001; s 1; min 60; h 3600; day 86400; week 604800 |
 

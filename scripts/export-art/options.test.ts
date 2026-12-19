@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { basename } from "node:path";
 import { calculatorCatalog } from "../../packages/calculators/src/catalog.generated";
 import {
   assertLiveSource,
@@ -60,7 +61,7 @@ describe("art export selection", () => {
       "percentage",
     ]);
     expect(options.themes).toEqual(["dark"]);
-    expect(options.out?.endsWith("/art")).toBe(true);
+    expect(basename(options.out ?? "")).toBe("art");
   });
   test("bad input fails rather than silently skipping", () => {
     for (const args of [

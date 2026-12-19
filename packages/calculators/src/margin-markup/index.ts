@@ -5,6 +5,7 @@ import type {
 } from "../contracts";
 import { type DecimalValue, decimalOutput } from "../numeric/decimal";
 import { parseUsdCents } from "../numeric/money";
+import { regional } from "../numeric/region";
 export type Input = {
   operation: "margin" | "markup";
   cost: string;
@@ -20,7 +21,7 @@ export const operationDescriptors = {
         labelKey: "margin-markup.field.cost",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "45",
+        defaultValue: regional("45", "600"),
         input: "decimal",
       },
       {
@@ -28,7 +29,7 @@ export const operationDescriptors = {
         labelKey: "margin-markup.field.price",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "75",
+        defaultValue: regional("75", "1000"),
         input: "decimal",
       },
     ],
@@ -53,7 +54,7 @@ export const operationDescriptors = {
         labelKey: "margin-markup.field.cost",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "45",
+        defaultValue: regional("45", "600"),
         input: "decimal",
       },
       {
@@ -61,7 +62,7 @@ export const operationDescriptors = {
         labelKey: "margin-markup.field.price",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "75",
+        defaultValue: regional("75", "1000"),
         input: "decimal",
       },
     ],

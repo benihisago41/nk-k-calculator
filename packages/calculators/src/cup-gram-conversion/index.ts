@@ -8,6 +8,11 @@ import {
   decimalOutput,
   parseCanonicalDecimal,
 } from "../numeric/decimal";
+import { regional } from "../numeric/region";
+
+/** Flour: about 120 g in a US cup, about 110 g in a 200 mL Japanese cup. */
+const cupOfFlour = regional("120", "110");
+
 export const operationDescriptors = {
   "cups-to-grams": {
     id: "cups-to-grams",
@@ -24,7 +29,7 @@ export const operationDescriptors = {
       {
         id: "gramsPerCup",
         labelKey: "cup-gram-conversion.field.gramsPerCup",
-        defaultValue: "120",
+        defaultValue: cupOfFlour,
         input: "decimal",
         sign: "nonnegative",
         unitKey: "cup-gram-conversion.unit.grams-per-cup",
@@ -56,7 +61,7 @@ export const operationDescriptors = {
       {
         id: "gramsPerCup",
         labelKey: "cup-gram-conversion.field.gramsPerCup",
-        defaultValue: "120",
+        defaultValue: cupOfFlour,
         input: "decimal",
         sign: "nonnegative",
         unitKey: "cup-gram-conversion.unit.grams-per-cup",
@@ -80,7 +85,7 @@ export const operationDescriptors = {
       {
         id: "gramsPerCup",
         labelKey: "cup-gram-conversion.field.gramsPerCup",
-        defaultValue: "120",
+        defaultValue: cupOfFlour,
         input: "decimal",
         sign: "nonnegative",
         unitKey: "cup-gram-conversion.unit.grams-per-cup",

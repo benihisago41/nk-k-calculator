@@ -11,10 +11,14 @@ import {
   parseCanonicalDecimal,
 } from "../numeric/decimal";
 import {
+  type MoneyCurrency,
+  moneyAnswerKind,
+  moneyCurrency,
   parseUsdCents,
   roundUsdToCents,
   usdCentsToString,
 } from "../numeric/money";
+import { regional } from "../numeric/region";
 
 export type CompoundInterestInputsByOperation = {
   compound: {
@@ -34,7 +38,7 @@ export const operationDescriptors = {
         id: "principal",
         labelKey: "compound-interest.field.principal",
         unitKey: "unit.usd",
-        defaultValue: "10000.00",
+        defaultValue: regional("10000.00", "1000000"),
         input: "decimal",
         sign: "nonnegative",
       },
@@ -42,7 +46,7 @@ export const operationDescriptors = {
         id: "annualRate",
         labelKey: "compound-interest.field.annualRate",
         unitKey: "unit.percent",
-        defaultValue: "5",
+        defaultValue: regional("5", "3"),
         input: "decimal",
         sign: "nonnegative",
       },
@@ -124,7 +128,11 @@ export type CompoundInterestWorkingArguments = {
 export type CompoundInterestResult = {
   calculatorId: "compound-interest";
   operation: "compound";
-  answer: { kind: "usd-money"; currency: "USD"; cents: string };
+  answer: {
+    kind: typeof moneyAnswerKind;
+    currency: MoneyCurrency;
+    cents: string;
+  };
   principalCents: string;
   interestCents: string;
   periods: number;
@@ -198,8 +206,8 @@ export function calculate(
       calculatorId: "compound-interest",
       operation: "compound",
       answer: {
-        kind: "usd-money",
-        currency: "USD",
+        kind: moneyAnswerKind,
+        currency: moneyCurrency,
         cents: balanceCents.toString(),
       },
       principalCents: principal.cents.toString(),

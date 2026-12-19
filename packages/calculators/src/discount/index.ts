@@ -10,6 +10,7 @@ import {
   decimalOutput,
   parseCanonicalDecimal,
 } from "../numeric/decimal";
+import { regional } from "../numeric/region";
 
 export type DiscountInputsByOperation = {
   "sale-price": { original: string; discount: string };
@@ -26,7 +27,7 @@ export const operationDescriptors = {
         labelKey: "discount.field.original",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "120",
+        defaultValue: regional("120", "12000"),
         input: "decimal",
       },
       {
@@ -57,7 +58,7 @@ export const operationDescriptors = {
         labelKey: "discount.field.original",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "120",
+        defaultValue: regional("120", "12000"),
         input: "decimal",
       },
       {
@@ -65,7 +66,7 @@ export const operationDescriptors = {
         labelKey: "discount.field.sale",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "90",
+        defaultValue: regional("90", "9000"),
         input: "decimal",
       },
     ],
