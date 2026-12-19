@@ -13,7 +13,11 @@
 /offline-packs.json
   Cache-Control: no-cache
 
+# script-src-elem keeps out scripts from other sites. The shared domain has Cloudflare
+# Web Analytics on for another site, and it would otherwise run on these pages too.
+# Cache-Control: no-transform also stops it, but turns off compression of the pages.
 /*
+  Content-Security-Policy: script-src-elem 'self' 'unsafe-inline'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

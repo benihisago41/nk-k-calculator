@@ -37,7 +37,12 @@ bun run build:web
 
 `PUBLIC_SITE_URL` に公開先のURLを設定してから `bun run deploy` を実行します。未設定のときは途中で止まります。このURLは、正規URL、サイトマップ、共有用の画像のリンクに使います。Worker の名前は `wrangler.jsonc` の `name` です。
 
-現在の公開先は `https://librecalculator-ja.wako-saitama41.workers.dev` です（2026年12月20日に公開）。Worker の名前、サブドメイン、ドメインを変えたときは、`PUBLIC_SITE_URL` も変えて公開し直します。
+現在の公開先は `https://calc.nk-k-support.com` です（2026年12月20日に公開）。ドメインは `wrangler.jsonc` の `routes` で指定し、DNS と証明書は Cloudflare が自動で作ります。workers.dev のURLは止めています。ドメインを変えたときは、`PUBLIC_SITE_URL` も変えて公開し直します。
+
+同じドメインを別のサイトと共用しているため、次の2つは消さないでください。
+
+- **`wrangler.jsonc` の `calc.nk-k-support.com/*`**：別のサイトがサブドメインも含めて受けるため、この指定がないと計算機の代わりに別のサイトが表示されます。
+- **`apps/web/public/_headers` の `Content-Security-Policy`**：別のサイト用のアクセス解析が計算機のページにも差し込まれるため、外部スクリプトの読み込みを止めています。
 
 共有用の画像は、開発サーバーを起動した状態で作り直します。
 
