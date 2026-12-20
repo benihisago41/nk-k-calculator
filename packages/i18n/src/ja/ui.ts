@@ -3,7 +3,7 @@ import type { UiKey } from "../ui";
 export const jaUi = {
   "ui.privacy.title": "プライバシーポリシー",
   "ui.privacy.description":
-    "Libre Calculator 日本版における情報の取り扱いについて説明します。",
+    "NK-K-計算サイトにおける情報の取り扱いについて説明します。",
   "ui.privacy.updated": "2026年12月改定",
   "ui.privacy.local.title": "計算と設定",
   "ui.privacy.local.body":
@@ -16,8 +16,8 @@ export const jaUi = {
     "対応する計算機はオフラインでも利用できます。ブラウザのサイトデータを削除すると、保存された設定やキャッシュを削除できます。",
   "ui.privacy.contact.title": "お問い合わせ",
   "ui.privacy.contact.body":
-    "公開ソースへのご意見はGitHubリポジトリから提出できます。個人情報や機密性のある入力値を公開の投稿に含めないでください。",
-  "ui.privacy.contact.link": "原作のGitHubリポジトリ",
+    "ご意見やお問い合わせは、NK建設実務サポートのお問い合わせ窓口をご利用ください。",
+  "ui.privacy.contact.link": "NK建設実務サポートへのお問い合わせ",
   "ui.settings.pack-description":
     "用途に応じて計算機パックを選択してください。",
   "ui.settings.close": "設定を閉じる",
@@ -60,7 +60,7 @@ export const jaUi = {
   "ui.pack.math-everyday.description": "数値の比較や日常の数量を計算します。",
   "ui.pack.geometry.title": "図形",
   "ui.pack.geometry.description": "形状、長さ、面積、体積を求めます。",
-  "ui.app.name": "Libre Calculator 日本版",
+  "ui.app.name": "NK-K-計算サイト",
   "ui.catalog.heading": "計算機一覧",
   "ui.catalog.scope": "計算機を選ぶと結果、計算手順、解説を確認できます。",
   "ui.search.label": "計算機を検索",
@@ -121,13 +121,13 @@ export const jaUi = {
   "ui.loading": "計算機を読み込み中…",
   "ui.hero.subtitle": "計算機を選んで、結果と計算手順、解説を確認できます。",
   "ui.app.tagline": "日々の計算を、わかりやすく",
-  "ui.seo.home.title": "Libre Calculator 日本版 | 無料の計算・単位換算ツール",
+  "ui.seo.home.title": "NK-K-計算サイト | 無料の計算・単位換算ツール",
   "ui.seo.home.description":
     "割合、金融、健康、料理、建設、単位換算などの日常や実務に役立つ無料の計算機。計算式と解説を確認できます。",
   "ui.og.home.title": "無料の計算・単位換算ツール",
   "ui.og.home.text":
     "数学、金融、健康、料理、建設などの計算をオンラインで。登録不要。",
-  "ui.og.alt": "{title} – Libre Calculator 日本版",
+  "ui.og.alt": "{title} – NK-K-計算サイト",
   "ui.notFound.title": "ページが見つかりません",
   "ui.notFound.text":
     "ページが移動した可能性があります。トップページから計算機を探してください。",
@@ -140,34 +140,35 @@ export const jaUi = {
   "ui.breadcrumb.label": "パンくずリスト",
   "ui.breadcrumb.home": "ホーム",
   "ui.footer.about": "このサイトについて",
-  "ui.footer.source": "原作のソースコード",
+  "ui.footer.source": "本サイトのソースコード",
   "ui.creator.photoAlt": "Libre Calculatorの原作者トニー",
   "ui.creator.name": "Tony（原作者）",
   "ui.creator.message":
     "Libre Calculatorは計算過程まで確認できるオープンソースの計算機です。",
   "ui.creator.ask": "原作の開発に協力する",
   "ui.creator.linkedin": "原作者のLinkedIn",
-  "ui.creator.cta": "開発への協力方法",
+  "ui.creator.cta": "使い方・お問い合わせ",
   "ui.sidebar.github.title": "GitHubのオープンソースプロジェクト",
-  "ui.sidebar.github.text": "原作のソースコードを読む",
-  "ui.about.title": "Libre Calculator 日本版について",
+  "ui.sidebar.github.text": "本サイトのソースコードを読む",
+  "ui.about.title": "NK-K-計算サイトについて",
   "ui.about.description":
-    "オープンソースのLibre Calculatorを基にした日本語版の計算機サイトです。",
+    "NK建設実務サポートが提供する、暮らしと実務のための無料計算サイトです。",
   "ui.about.letter.1":
-    "日本の日常生活や実務で計算方法を確認できるよう、Tony ZedginidzeによるオープンソースのLibre Calculatorを基に構成しています。",
+    "NK-K-計算サイトは、NK建設実務サポートが運営する無料のWebアプリです。建設・積算から日常の計算まで、日本の単位や制度に合わせた計算機を提供します。",
   "ui.about.letter.2":
     "計算結果と途中式、図解、解説から算定の考え方を確認できます。入力値はブラウザ上で処理されます。数値の前提条件や用途に応じた計算上の注意事項は、各解説をご覧ください。",
-  "ui.about.letter.3": "原作はMITライセンスで公開されています。",
-  "ui.about.signature": "Libre Calculator 日本版",
-  "ui.about.contact": "原作の開発について",
+  "ui.about.letter.3":
+    "本サイトはTony ZedginidzeによるLibre Calculatorを基に開発しています。原作と本サイトのソースコードはMITライセンスで公開されています。",
+  "ui.about.signature": "NK-K-計算サイト",
+  "ui.about.contact": "本サイトのソースコード",
   "ui.about.accuracy.text":
     "計算は定義された数値仕様に基づきます。各計算機では、結果・途中式・図解を同じ計算結果から作成し、独立した期待値により検証します。",
-  "ui.help.title": "開発に協力する",
-  "ui.help.heading": "オープンソースの計算機を改善する",
+  "ui.help.title": "使い方・お問い合わせ",
+  "ui.help.heading": "計算サイトの使い方",
   "ui.help.description":
-    "Libre Calculatorの原作はオープンソースです。利用者からの提案や技術的な貢献を受け付けています。",
+    "NK-K-計算サイトの使い方とお問い合わせ先をご案内します。",
   "ui.help.intro":
-    "原作のGitHubリポジトリから計算機の考え方やコードを確認できます。",
+    "NK建設実務サポートへのお問い合わせから計算機の考え方やコードを確認できます。",
   "ui.help.share.heading": "紹介する",
   "ui.help.share.text": "Libre Calculatorを必要とする人に紹介できます。",
   "ui.help.share.action": "GitHubでスターを付ける",
@@ -189,7 +190,7 @@ export const jaUi = {
   "ui.help.translate.action": "連絡する",
   "ui.help.translate.issueTitle": "翻訳：",
   "ui.help.tagline": "数字の理解を、より身近に。",
-  "ui.footer.help": "開発への協力",
+  "ui.footer.help": "使い方・お問い合わせ",
   "ui.footer.download": "デスクトップ版",
   "ui.download.title": "原作のデスクトップ版",
   "ui.download.description":

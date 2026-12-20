@@ -2,7 +2,6 @@
 import { Sidebar } from "@open-calculators/dom-ui/components";
 import { ui } from "@open-calculators/i18n/ui";
 import Base from "../layouts/Base.astro";
-import { repository } from "../seo";
 
 const sections = ["local", "network", "control", "contact"] as const;
 ---
@@ -14,6 +13,6 @@ const sections = ["local", "network", "control", "contact"] as const;
       <h2>{ui[`ui.privacy.${section}.title`]}</h2>
       <p>{ui[`ui.privacy.${section}.body`]}</p>
     </section>)}
-    <p><a href={repository} rel="noopener">{ui["ui.privacy.contact.link"]}</a></p>
+    <p><a href="https://nk-k-support.com/#contact" rel="noopener">{ui["ui.privacy.contact.link"]}</a></p>
   </main></div>
 </Base>

@@ -2,10 +2,13 @@ import type { CalculatorId } from "../../calculators/src/catalog.generated";
 import { calculatorCatalog } from "../../calculators/src/catalog.generated";
 import { calculatorPacks } from "../../calculators/src/packs.generated";
 import { catalogMessages } from "../../i18n/src/en";
+import { buildLocale } from "../../i18n/src/locales";
 
 /** The project's source repository, linked from the sidebar, footer and schema. */
 export const repositoryUrl =
-  "https://github.com/tonyzedginidze/librecalculator";
+  buildLocale === "ja"
+    ? "https://github.com/benihisago41/nk-k-calculator"
+    : "https://github.com/tonyzedginidze/librecalculator";
 
 /** The creator's LinkedIn profile, linked from the sidebar card. */
 export const creatorUrl = "https://www.linkedin.com/in/tokozedg";
