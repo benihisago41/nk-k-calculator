@@ -371,6 +371,21 @@ export const en = {
     "Estimate the health, care, pension and employment insurance withheld from monthly pay or a bonus in Japan.",
   "calculator.social-insurance.search":
     "japan social insurance premium health pension shakai hoken kenpo payroll",
+  "calculator.japan-income-tax.title": "Japanese income tax calculator",
+  "calculator.japan-income-tax.description":
+    "Estimate a year's income tax on pay in Japan from yearly pay, social insurance and family.",
+  "calculator.japan-income-tax.search":
+    "japan income tax shotokuzei salary deduction bracket withholding",
+  "calculator.resident-tax.title": "Japanese resident tax calculator",
+  "calculator.resident-tax.description":
+    "Estimate a year's resident tax in Japan from last year's pay, social insurance and family.",
+  "calculator.resident-tax.search":
+    "japan resident tax juminzei inhabitant municipal prefectural local tax",
+  "calculator.take-home-pay.title": "Japanese take-home pay calculator",
+  "calculator.take-home-pay.description":
+    "Estimate what is left of a year's pay and bonuses in Japan after social insurance, income tax and resident tax.",
+  "calculator.take-home-pay.search":
+    "japan take home pay net salary tedori after tax payroll",
 } as const;
 
 export type MessageKey = keyof typeof en;

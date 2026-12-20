@@ -60,14 +60,20 @@ export function standardPay(pay: bigint): { health: bigint; pension: bigint } {
   };
 }
 
-/** Standard bonus for one payment, when it is the only one in the year. */
-export function standardBonus(bonus: bigint): {
+/**
+ * Standard bonus for one payment. The health cap covers the fiscal year, so
+ * pass the standard health bonuses already counted in it.
+ */
+export function standardBonus(
+  bonus: bigint,
+  counted = 0n,
+): {
   health: bigint;
   pension: bigint;
 } {
   const base = bonus - (bonus % 1000n);
   return {
-    health: least(base, healthBonusYearlyCap),
+    health: least(base, healthBonusYearlyCap - counted),
     pension: least(base, pensionInsurance.bonusCap),
   };
 }

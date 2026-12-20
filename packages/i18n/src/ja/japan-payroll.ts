@@ -1,11 +1,51 @@
-import type { japanPayroll as en } from "../japan-payroll";
+import type {
+  japanHousehold as enHousehold,
+  japanPayroll as enPayroll,
+  japanTax as enTax,
+} from "../japan-payroll";
 
-export const japanPayroll = {
+const japanMoney = {
   "unit.yen": "日本円（円）",
-  "unit.percent": "パーセント（%）",
   "finance.money": "¥{amount}",
   "finance.money.negative": "−¥{amount}",
   "finance.percent": "{value}%",
+};
+
+export const japanHousehold = {
+  ...japanMoney,
+  "japan-payroll.unit.people": "人",
+  "japan-payroll.field.spouse": "扶養している配偶者（70歳未満）",
+  "japan-payroll.spouse.without": "なし",
+  "japan-payroll.spouse.with": "あり（合計所得62万円以下）",
+  "japan-payroll.field.under16": "扶養親族 0～15歳",
+  "japan-payroll.field.from16": "扶養親族 16～18歳",
+  "japan-payroll.field.from19": "扶養親族 19～22歳",
+  "japan-payroll.field.from23": "扶養親族 23～69歳",
+} satisfies Record<keyof typeof enHousehold, string>;
+
+export const japanTax = {
+  ...japanHousehold,
+  "japan-payroll.field.yearly": "年収（額面、賞与を含む）",
+  "japan-payroll.field.insurance": "1年間に払った社会保険料",
+  "japan-payroll.field.other": "その他の所得控除の合計",
+  "japan-payroll.working.earned":
+    "給与所得 = 年収{pay}円 − 給与所得控除{deduction}円 = {earned}円。",
+  "japan-payroll.working.adjustment":
+    "23歳未満の扶養親族がいるため、所得金額調整控除を引く：{earned}円 − {adjustment}円 = {net}円。",
+  "japan-payroll.working.deductions":
+    "所得控除 = 社会保険料{insurance}円 + 基礎控除{basic}円 + 配偶者控除{spouse}円 + 扶養控除{dependents}円 + その他{other}円 = {total}円。",
+  "japan-payroll.working.taxable":
+    "課税所得 = {net}円 − {total}円 → {taxable}円（1,000円未満は切り捨て、マイナスは0円）。",
+} satisfies Record<keyof typeof enTax, string>;
+
+export const japanPayroll = {
+  ...japanMoney,
+  "unit.percent": "パーセント（%）",
+  "japan-payroll.field.prefecture": "協会けんぽの支部（都道府県）",
+  "japan-payroll.field.age": "年齢",
+  "japan-payroll.field.business": "勤務先の事業の種類",
+  "japan-payroll.field.healthRate": "健康保険料率（本人負担分）",
+  "japan-payroll.field.careRate": "介護保険料率（本人負担分。なければ0）",
   "japan-payroll.age.under-40": "39歳以下",
   "japan-payroll.age.from-40-to-64": "40～64歳（介護保険料あり）",
   "japan-payroll.age.from-65-to-69": "65～69歳",
@@ -59,4 +99,4 @@ export const japanPayroll = {
   "japan-payroll.prefecture.miyazaki": "宮崎県",
   "japan-payroll.prefecture.kagoshima": "鹿児島県",
   "japan-payroll.prefecture.okinawa": "沖縄県",
-} satisfies Record<keyof typeof en, string>;
+} satisfies Record<keyof typeof enPayroll, string>;

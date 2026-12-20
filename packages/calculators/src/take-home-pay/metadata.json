@@ -1,0 +1,40 @@
+{
+  "id": "take-home-pay",
+  "slug": "take-home-pay",
+  "category": "finance",
+  "titleKey": "calculator.take-home-pay.title",
+  "descriptionKey": "calculator.take-home-pay.description",
+  "searchKeys": [
+    "calculator.take-home-pay.title",
+    "calculator.take-home-pay.search"
+  ],
+  "inputSchemaVersion": 1,
+  "operations": {
+    "kyokai-year": [
+      "monthly",
+      "bonus",
+      "times",
+      "prefecture",
+      "age",
+      "business",
+      "spouse",
+      "under16",
+      "from16",
+      "from19",
+      "from23"
+    ],
+    "union-year": [
+      "monthly",
+      "bonus",
+      "times",
+      "healthRate",
+      "careRate",
+      "business",
+      "spouse",
+      "under16",
+      "from16",
+      "from19",
+      "from23"
+    ]
+  }
+}

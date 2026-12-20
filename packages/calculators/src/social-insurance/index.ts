@@ -6,22 +6,24 @@ import type {
   WorkingStep,
 } from "../contracts";
 import {
+  businessField,
+  kyokaiFields,
+  parseBusiness,
+  parseHealthShare,
+  parseYen,
+  percentText,
+  unionFields,
+  yen,
+  yenField,
+} from "../japan-payroll/fields";
+import {
   employmentShare,
-  type HealthShare,
   insurance,
-  kyokaiShare,
   pensionShare,
-  SHARE_SCALE,
   standardBonus,
   standardPay,
   supportShare,
 } from "../japan-payroll/insurance";
-import { businesses, prefectures } from "../japan-payroll/rates";
-import { parseCanonicalDecimal } from "../numeric/decimal";
-import { parseCurrencyMinorUnits } from "../numeric/money";
-
-/** Long-term care insurance is withheld from pay only in the middle group. */
-export const ages = ["under-40", "from-40-to-64", "from-65-to-69"] as const;
 
 export type Input = {
   operation: "kyokai-monthly" | "kyokai-bonus" | "union-monthly";
@@ -32,56 +34,6 @@ export type Input = {
   healthRate?: string;
   careRate?: string;
 };
-
-// Amounts are yen in every build: the premium table exists only in yen.
-const pay = (kind: "monthly" | "bonus", defaultValue: string) =>
-  ({
-    id: "pay",
-    labelKey: `social-insurance.field.${kind}`,
-    unitKey: "unit.yen",
-    sign: "nonnegative",
-    defaultValue,
-    input: "decimal",
-  }) as const;
-const business = {
-  id: "business",
-  labelKey: "social-insurance.field.business",
-  defaultValue: "general",
-  input: "choice",
-  choices: businesses.map((id) => ({
-    id,
-    labelKey: `japan-payroll.business.${id}`,
-  })),
-} as const;
-const kyokaiFields = [
-  {
-    id: "prefecture",
-    labelKey: "social-insurance.field.prefecture",
-    defaultValue: "tokyo",
-    input: "choice",
-    choices: prefectures.map((id) => ({
-      id,
-      labelKey: `japan-payroll.prefecture.${id}`,
-    })),
-  },
-  {
-    id: "age",
-    labelKey: "social-insurance.field.age",
-    defaultValue: "under-40",
-    input: "choice",
-    choices: ages.map((id) => ({ id, labelKey: `japan-payroll.age.${id}` })),
-  },
-  business,
-] as const;
-const share = (id: "healthRate" | "careRate", defaultValue: string) =>
-  ({
-    id,
-    labelKey: `social-insurance.field.${id}`,
-    unitKey: "unit.percent",
-    sign: "nonnegative",
-    defaultValue,
-    input: "decimal",
-  }) as const;
 
 const premium = {
   base: "decimal",
@@ -124,18 +76,19 @@ export const operationDescriptors: Record<
   OperationDescriptor
 > = {
   "kyokai-monthly": descriptor("kyokai-monthly", "monthly", [
-    pay("monthly", "300000"),
+    yenField("pay", "social-insurance.field.monthly", "300000"),
     ...kyokaiFields,
+    businessField,
   ]),
   "kyokai-bonus": descriptor("kyokai-bonus", "bonus", [
-    pay("bonus", "500000"),
+    yenField("pay", "social-insurance.field.bonus", "500000"),
     ...kyokaiFields,
+    businessField,
   ]),
   "union-monthly": descriptor("union-monthly", "monthly", [
-    pay("monthly", "300000"),
-    share("healthRate", "4.925"),
-    share("careRate", "0"),
-    business,
+    yenField("pay", "social-insurance.field.monthly", "300000"),
+    ...unionFields,
+    businessField,
   ]),
 };
 export const operations = Object.values(operationDescriptors);
@@ -170,55 +123,25 @@ const failure = (field?: string): CalculationResult<Result, ErrorCode> => ({
   error: { code: "invalid-field", ...(field ? { field } : {}) },
 });
 
-const percentUnit = SHARE_SCALE / 100n;
-
-/** A percentage from 0 to 20 with up to five decimal places, on the share scale. */
-function parseShare(text: string): bigint | null {
-  const parsed = parseCanonicalDecimal(text);
-  if (!parsed.ok || parsed.value.isNegative() || parsed.value.gt(20))
-    return null;
-  const scaled = parsed.value.mul(percentUnit.toString());
-  return scaled.isInteger() ? BigInt(scaled.toFixed(0)) : null;
-}
-
-/** Percent text for a share, such as "4.925". */
-function percentText(value: bigint): string {
-  const fraction = (value % percentUnit)
-    .toString()
-    .padStart(5, "0")
-    .replace(/0+$/, "");
-  return `${value / percentUnit}${fraction ? `.${fraction}` : ""}`;
-}
-
 export function calculate(input: Input): CalculationResult<Result, ErrorCode> {
   if (!Object.hasOwn(operationDescriptors, input.operation)) return failure();
-  const amount = parseCurrencyMinorUnits(input.pay, "JPY", { positive: true });
-  if (!amount.ok) return failure("pay");
-
-  let healthShare: HealthShare;
-  if (input.operation === "union-monthly") {
-    const health = parseShare(input.healthRate ?? "");
-    if (health === null) return failure("healthRate");
-    const care = parseShare(input.careRate ?? "");
-    if (care === null) return failure("careRate");
-    healthShare = { health, care };
-  } else {
-    const prefecture = prefectures.find((id) => id === input.prefecture);
-    if (!prefecture) return failure("prefecture");
-    const age = ages.find((id) => id === input.age);
-    if (!age) return failure("age");
-    healthShare = kyokaiShare(prefecture, age === "from-40-to-64");
-  }
-  const businessId = businesses.find((id) => id === input.business);
-  if (!businessId) return failure("business");
+  const amount = parseYen(input, "pay", { positive: true });
+  if (!amount.ok) return failure(amount.field);
+  const pay = amount.value;
+  const rates = parseHealthShare(
+    input,
+    input.operation === "union-monthly" ? "union" : "kyokai",
+  );
+  if (!rates.ok) return failure(rates.field);
+  const healthShare = rates.value;
+  const business = parseBusiness(input);
+  if (!business.ok) return failure(business.field);
 
   const bonus = input.operation === "kyokai-bonus";
-  const base = bonus ? standardBonus(amount.cents) : standardPay(amount.cents);
-  const parts = insurance(amount.cents, base, healthShare, businessId);
-  const rest = amount.cents - parts.total;
+  const base = bonus ? standardBonus(pay) : standardPay(pay);
+  const parts = insurance(pay, base, healthShare, business.value);
+  const rest = pay - parts.total;
 
-  const yen = (value: bigint) =>
-    ({ kind: "decimal", value: value.toString() }) as const;
   const step = (
     id: string,
     args: Readonly<Record<string, WorkingArgument>>,
@@ -246,7 +169,7 @@ export function calculate(input: Input): CalculationResult<Result, ErrorCode> {
       answer: yen(parts.total),
       working: [
         step(bonus ? "base-bonus" : "base-monthly", {
-          pay: yen(amount.cents),
+          pay: yen(pay),
           health: yen(base.health),
           pension: yen(base.pension),
         }),
@@ -257,11 +180,11 @@ export function calculate(input: Input): CalculationResult<Result, ErrorCode> {
         step("pension", line(base.pension, pensionShare, parts.pension)),
         step(
           "employment",
-          line(amount.cents, employmentShare(businessId), parts.employment),
+          line(pay, employmentShare(business.value), parts.employment),
         ),
         step("total", {
           total: yen(parts.total),
-          pay: yen(amount.cents),
+          pay: yen(pay),
           rest: yen(rest),
         }),
       ],
@@ -273,7 +196,7 @@ export function calculate(input: Input): CalculationResult<Result, ErrorCode> {
         pension: parts.pension.toString(),
         employment: parts.employment.toString(),
         total: parts.total.toString(),
-        pay: amount.cents.toString(),
+        pay: pay.toString(),
         rest: rest.toString(),
         healthBase: base.health.toString(),
         pensionBase: base.pension.toString(),

@@ -1,10 +1,49 @@
-/** Choices shared by the Japanese payroll calculators' topic messages. */
-export const japanPayroll = {
+/** Yen formats shared by the Japanese payroll calculators' topic messages. */
+const japanMoney = {
   "unit.yen": "yen (¥)",
-  "unit.percent": "percent (%)",
   "finance.money": "¥{amount}",
   "finance.money.negative": "\u2212¥{amount}",
   "finance.percent": "{value}%",
+} as const;
+
+/** Family inputs of the tax calculators. */
+export const japanHousehold = {
+  ...japanMoney,
+  "japan-payroll.unit.people": "people",
+  "japan-payroll.field.spouse": "Dependent spouse under 70",
+  "japan-payroll.spouse.without": "No",
+  "japan-payroll.spouse.with": "Yes, with income of 620,000 yen or less",
+  "japan-payroll.field.under16": "Dependents aged 0 to 15",
+  "japan-payroll.field.from16": "Dependents aged 16 to 18",
+  "japan-payroll.field.from19": "Dependents aged 19 to 22",
+  "japan-payroll.field.from23": "Dependents aged 23 to 69",
+} as const;
+
+/** Inputs and first working steps of the income tax and resident tax topics. */
+export const japanTax = {
+  ...japanHousehold,
+  "japan-payroll.field.yearly": "Yearly pay before deductions, with bonuses",
+  "japan-payroll.field.insurance": "Social insurance paid in the year",
+  "japan-payroll.field.other": "Other deductions from income, in total",
+  "japan-payroll.working.earned":
+    "Employment income = {pay} − employment deduction {deduction} = {earned} yen.",
+  "japan-payroll.working.adjustment":
+    "Less the adjustment for dependents under 23: {earned} − {adjustment} = {net} yen.",
+  "japan-payroll.working.deductions":
+    "Deductions = social insurance {insurance} + basic {basic} + spouse {spouse} + dependents {dependents} + other {other} = {total} yen.",
+  "japan-payroll.working.taxable":
+    "Taxable income = {net} − {total}, cut to whole thousands and never below 0 = {taxable} yen.",
+} as const;
+
+/** Social insurance inputs. */
+export const japanPayroll = {
+  ...japanMoney,
+  "unit.percent": "percent (%)",
+  "japan-payroll.field.prefecture": "Prefecture of your insurer's branch",
+  "japan-payroll.field.age": "Age",
+  "japan-payroll.field.business": "Type of business",
+  "japan-payroll.field.healthRate": "Your health insurance rate",
+  "japan-payroll.field.careRate": "Your care insurance rate, 0 if none",
   "japan-payroll.age.under-40": "39 or younger",
   "japan-payroll.age.from-40-to-64": "40 to 64",
   "japan-payroll.age.from-65-to-69": "65 to 69",

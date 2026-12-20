@@ -6,7 +6,10 @@ import type { ExamplePresenter } from "../example-presentation";
 import { financeFormat, renderFinanceWorking } from "./finance-format";
 
 const ids = [
+  "take-home-pay",
   "social-insurance",
+  "japan-income-tax",
+  "resident-tax",
   "mortgage",
   "savings",
   "roi",
