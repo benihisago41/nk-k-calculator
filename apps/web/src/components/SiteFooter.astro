@@ -3,11 +3,11 @@
 // the whole catalog regardless of which packs a visitor has switched on.
 import { calculatorCatalog, packCatalog } from "@open-calculators/calculators";
 import { calculatorRoute } from "@open-calculators/dom-ui/catalog";
-import { en } from "@open-calculators/i18n";
+import { catalogMessages } from "@open-calculators/i18n";
 import { ui } from "@open-calculators/i18n/ui";
 import { repository } from "../seo";
 
-const messages: Readonly<Record<string, string>> = { ...en, ...ui };
+const messages: Readonly<Record<string, string>> = { ...catalogMessages, ...ui };
 // Core first, then the packs alphabetically, as the catalog orders them.
 const packs = [...packCatalog]
   .sort((a, b) => Number(b.id === "core") - Number(a.id === "core"))
@@ -41,11 +41,10 @@ const packs = [...packCatalog]
     </div>
     <nav class="oc-site-footer-meta">
       <a href="/about/">{ui["ui.footer.about"]}</a>
-      <a href="/download/">{ui["ui.footer.download"]}</a>
       <a href="/help/">{ui["ui.footer.help"]}</a>
       <a href="/privacy/">{ui["ui.privacy.title"]}</a>
       <a href={repository} rel="noopener">{ui["ui.footer.source"]}</a>
-      <a href={`${repository}/issues/new`} rel="noopener">{ui["ui.footer.issue"]}</a>
+      <a href="https://nk-k-support.com/">NK建設実務サポート</a>
     </nav>
   </div>
 </footer>

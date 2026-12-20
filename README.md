@@ -1,3 +1,13 @@
+# NK-K-計算サイト
+
+日本の暮らし・建設実務に合わせた無料のWeb計算サイトです。
+
+- [計算サイト](https://calc.nk-k-support.com/)
+- [運営元 NK建設実務サポート](https://nk-k-support.com/)
+- [日本版の作りと運用](docs/japanese-edition.md)
+
+Tony ZedginidzeによるLibre Calculatorをフォークしています。原作の説明を以下に掲載します。MITライセンスはLICENSEを参照してください。
+
 <div align="center">
 
 <picture>

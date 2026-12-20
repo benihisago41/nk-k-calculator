@@ -33,6 +33,14 @@ describe("unit conversion", () => {
     expect(answer("1", "day", "s")).toBe("86400");
   });
 
+  test("traditional Japanese units", () => {
+    // 33 shaku = 10 m; 121 tsubo = 400 m²; one tatami mat counts as 1.62 m².
+    close(answer("33", "shaku", "m"), "10");
+    close(answer("121", "tsubo", "m2"), "400");
+    close(answer("100", "m2", "tsubo"), "30.25");
+    expect(answer("6", "tatami", "m2")).toBe("9.72");
+  });
+
   test("affine temperature references and absolute-zero boundary", () => {
     expect(answer("0", "c", "f")).toBe("32");
     expect(answer("0", "c", "k")).toBe("273.15");

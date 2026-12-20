@@ -10,7 +10,9 @@
     "flooring",
     "roofing",
     "tile",
-    "lumber"
+    "lumber",
+    "steel-weight",
+    "earthwork-volume"
   ],
   "default": false
 }

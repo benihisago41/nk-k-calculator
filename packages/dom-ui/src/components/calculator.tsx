@@ -1,15 +1,18 @@
 import { Fragment, type ReactNode, useState } from "react";
 import type { CalculatorId } from "../../../calculators/src/catalog.generated";
 import type { FieldDescriptor } from "../../../calculators/src/contracts";
+import { isJapaneseBuild } from "../../../calculators/src/numeric/region";
 import { ui } from "../../../i18n/src/ui";
 import type { Evaluation } from "../evaluate";
 import { messageText } from "../lesson-text";
 import { ActivePill, MotionProvider, PillGroup } from "../motion";
 import { unitAffix } from "../number-input";
+import { japaneseDateHint } from "../topics/date-input";
 import type { CalculatorController } from "../use-calculator";
 import { CopyIcon, OperationIcon } from "./art";
 import { NumberField } from "./number-field";
 import { Select, type SelectOption } from "./select";
+import { fillMessage } from "./viz";
 
 export function CalculatorPanel<R, Code extends string = string>(props: {
   title: string;
@@ -103,6 +106,10 @@ export function CalculatorPanel<R, Code extends string = string>(props: {
                 return <Fragment key={field.id}>{custom}</Fragment>;
 
               if (field.input === "text") {
+                const hint = isJapaneseBuild
+                  ? japaneseDateHint(controller.drafts[field.id] ?? "")
+                  : null;
+                const hintId = `${field.id}-hint`;
                 return (
                   <div className="oc-field" key={field.id}>
                     <label className="oc-field-label" htmlFor={field.id}>
@@ -116,7 +123,11 @@ export function CalculatorPanel<R, Code extends string = string>(props: {
                       value={controller.drafts[field.id] ?? ""}
                       aria-invalid={issue !== null || engineMessage !== null}
                       aria-describedby={
-                        issue || engineMessage ? errorId : undefined
+                        issue || engineMessage
+                          ? errorId
+                          : hint
+                            ? hintId
+                            : undefined
                       }
                       onChange={(event) =>
                         controller.setDraft(field.id, event.currentTarget.value)
@@ -125,6 +136,10 @@ export function CalculatorPanel<R, Code extends string = string>(props: {
                     {issue || engineMessage ? (
                       <p className="oc-error" id={errorId}>
                         {engineMessage ?? issue}
+                      </p>
+                    ) : hint ? (
+                      <p className="oc-field-hint" id={hintId}>
+                        {fillMessage(ui["ui.date.hint"], hint)}
                       </p>
                     ) : null}
                   </div>

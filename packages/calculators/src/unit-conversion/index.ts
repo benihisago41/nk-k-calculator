@@ -6,6 +6,7 @@ import type {
 } from "../contracts";
 import { decimalOutput, parseCanonicalDecimal } from "../numeric/decimal";
 
+import { regional } from "../numeric/region";
 import { baseUnits as units } from "../numeric/unit-catalog";
 import { convertUnitValue } from "../numeric/unit-conversion";
 
@@ -25,20 +26,20 @@ export const operationDescriptors = {
       {
         id: "value",
         labelKey: "unit-conversion.field.value",
-        defaultValue: "5",
+        defaultValue: regional("5", "100"),
         input: "decimal",
       },
       {
         id: "source",
         labelKey: "unit-conversion.field.source",
-        defaultValue: "km",
+        defaultValue: regional("km", "m2"),
         input: "choice",
         choices,
       },
       {
         id: "target",
         labelKey: "unit-conversion.field.target",
-        defaultValue: "mi",
+        defaultValue: regional("mi", "tsubo"),
         input: "choice",
         choices,
       },

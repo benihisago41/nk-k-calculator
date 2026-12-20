@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { regional } from "../../../calculators/src/numeric/region";
 
 /*
  * Finance pack tiles (320x180) and operation icons (24x24). House style: accent
@@ -43,6 +44,138 @@ const ground = (
 );
 
 export const financeScenes: Record<string, ReactNode> = {
+  // A shop receipt: items, the tax line and the total.
+  "consumption-tax": (
+    <>
+      <path
+        d="M104 32H216V148L202 138L188 148L174 138L160 148L146 138L132 148L118 138L104 148Z"
+        fill={surface}
+        {...outline}
+      />
+      <path d="M120 50H170M188 50H200M120 64H158M188 64H200" {...detail} />
+      <rect
+        x="116"
+        y="76"
+        width="88"
+        height="28"
+        rx="4"
+        fill={soft}
+        {...outline}
+      />
+      <text x="160" y="97" fontSize="20" fill={ink} {...figure}>
+        10%
+      </text>
+      <rect x="116" y="114" width="88" height="12" rx="3" fill={accent} />
+    </>
+  ),
+
+  // An umbrella over a medical cross and a coin: cover for health and pension.
+  "social-insurance": (
+    <>
+      {ground}
+      <path
+        d="M88 98a72 62 0 0 1 144 0a24 10 0 0 0-48 0a24 10 0 0 0-48 0a24 10 0 0 0-48 0z"
+        fill={soft}
+        {...outline}
+      />
+      <path d="M160 36Q138 62 136 98M160 36Q182 62 184 98" {...detail} />
+      <path d="M160 30v6M160 89v40a9 9 0 0 1-18 0" fill="none" {...outline} />
+      <path
+        d="M105 112h10v9h9v10h-9v9h-10v-9h-9v-10h9z"
+        fill={accent}
+        {...outline}
+      />
+      <circle cx="208" cy="126" r="16" fill={surface} {...outline} />
+      <text x="208" y="132" fontSize="18" fill={accent} {...figure}>
+        ¥
+      </text>
+    </>
+  ),
+
+  // Rising tax brackets: each step of income is taxed at a higher rate.
+  "japan-income-tax": (
+    <>
+      {ground}
+      <path
+        d="M72 148V120H116V96H160V68H204V36H248V148Z"
+        fill={soft}
+        {...outline}
+      />
+      <path d="M204 36H248V148H204Z" fill={accent} {...outline} />
+      <path d="M116 120V148M160 96V148" {...detail} />
+      <text x="112" y="72" fontSize="22" fill={accent} {...figure}>
+        %
+      </text>
+    </>
+  ),
+
+  // A town hall with a flag: the tax paid to where you live.
+  "resident-tax": (
+    <>
+      {ground}
+      <rect
+        x="72"
+        y="92"
+        width="176"
+        height="56"
+        rx="4"
+        fill={soft}
+        {...outline}
+      />
+      <rect
+        x="128"
+        y="64"
+        width="64"
+        height="84"
+        rx="4"
+        fill={surface}
+        {...outline}
+      />
+      <path d="M160 64V32" fill="none" {...outline} />
+      <path d="M160 32H188V48H160Z" fill={accent} {...outline} />
+      <circle cx="160" cy="84" r="9" {...detail} />
+      <path d="M148 148V116H172V148" fill={soft} {...outline} />
+      <path
+        d="M86 108H98V124H86ZM106 108H118V124H106ZM202 108H214V124H202ZM222 108H234V124H222Z"
+        {...detail}
+        fill={surface}
+      />
+    </>
+  ),
+
+  // A pay slip with the part you keep torn off below the deductions.
+  "take-home-pay": (
+    <>
+      <rect
+        x="76"
+        y="32"
+        width="168"
+        height="54"
+        rx="4"
+        fill={surface}
+        {...outline}
+      />
+      <path
+        d="M92 47H148M208 47H228M92 59H136M208 59H228M92 71H156M208 71H228"
+        {...detail}
+      />
+      <rect
+        x="76"
+        y="98"
+        width="168"
+        height="50"
+        rx="4"
+        fill={soft}
+        {...outline}
+      />
+      <circle cx="106" cy="123" r="16" fill={surface} {...outline} />
+      <text x="106" y="129" fontSize="18" fill={accent} {...figure}>
+        ¥
+      </text>
+      <rect x="138" y="114" width="90" height="18" rx="3" fill={accent} />
+    </>
+  ),
+
   // A house on a fixed rate: the roof and door carry the accent.
   mortgage: (
     <>
@@ -189,7 +322,7 @@ export const financeScenes: Record<string, ReactNode> = {
       />
       <circle cx="140" cy="103" r="15" {...detail} fill={soft} />
       <text x="140" y="110" fontSize="19" fill={accent} {...figure}>
-        $
+        {regional("$", "¥")}
       </text>
       <circle cx="234" cy="64" r="28" fill={surface} {...outline} />
       <path d="M234 48v16l11 7" fill="none" {...outline} />
@@ -245,7 +378,7 @@ export const financeScenes: Record<string, ReactNode> = {
       />
       <circle cx="206" cy="70" r="3" fill={accent} />
       <text x="239" y="76" fontSize="18" fill={accent} {...figure}>
-        $134
+        {regional("$134", "¥980")}
       </text>
     </>
   ),
@@ -322,7 +455,7 @@ export const financeScenes: Record<string, ReactNode> = {
         {...outline}
       />
       <text x="160" y="97" fontSize="21" fill={accent} {...figure}>
-        $237
+        {regional("$237", "¥23,700")}
       </text>
     </>
   ),
@@ -330,6 +463,44 @@ export const financeScenes: Record<string, ReactNode> = {
 
 /** Each operation answers a different question, so each has its own drawing. */
 export const financeOperationPaths: Record<string, ReactNode> = {
+  // Receipt with the tax added.
+  "add-tax": (
+    <path d="M4 3h11v17l-2.75-2-2.75 2-2.75-2L4 20zM7 7.5h5M7 11h3M19.5 9v6M16.5 12h6" />
+  ),
+  // Receipt with the tax taken out.
+  "remove-tax": (
+    <path d="M4 3h11v17l-2.75-2-2.75 2-2.75-2L4 20zM7 7.5h5M7 11h3M16.5 12h6" />
+  ),
+  // A shield with a cross: health cover out of monthly pay.
+  "kyokai-monthly": (
+    <path d="M12 3l7.5 2.5v6c0 4.5-3 7.5-7.5 9.5-4.5-2-7.5-5-7.5-9.5v-6zM12 8.5v6M9 11.5h6" />
+  ),
+  // An envelope with a coin above it: a bonus.
+  "kyokai-bonus": (
+    <>
+      <rect x="3.5" y="10" width="17" height="10.5" rx="1.5" />
+      <path d="M4 11l8 5.5 8-5.5" />
+      <circle cx="12" cy="5.5" r="2.5" />
+    </>
+  ),
+  // A company building: the employer's own insurer.
+  "union-monthly": (
+    <path d="M5 20.5V4h9v16.5M14 10h5v10.5M3 20.5h18M8 8h3M8 12h3M8 16h3" />
+  ),
+  // Steps going up: higher brackets, higher rates.
+  "income-tax-year": <path d="M4 20V16h4v-4h4V8h4V4h4v16z" />,
+  // A town hall under its flag.
+  "resident-tax-year": (
+    <path d="M4 20.5V12h16v8.5M3 20.5h18M12 12V3.5h5v4h-5M10 20.5v-4h4v4" />
+  ),
+  // A pay envelope under a health shield's cross.
+  "kyokai-year": (
+    <path d="M3.5 11h17v9.5h-17zM3.5 11l8.5 5.5 8.5-5.5M12 3v5M9.5 5.5h5" />
+  ),
+  // A pay envelope in front of a company building.
+  "union-year": (
+    <path d="M3.5 13h17v7.5h-17zM3.5 13l8.5 4.5 8.5-4.5M8 10V3.5h8V10M11 6.5h2" />
+  ),
   // Balance stepping down to zero.
   amortize: <path d="M4 4v16h16M7 7h3v4h3v4h4v3" />,
   // A jar with a coin going in.

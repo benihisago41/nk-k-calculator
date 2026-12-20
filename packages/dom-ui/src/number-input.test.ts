@@ -21,6 +21,16 @@ test("cleans typed text to sign, digits and one decimal mark", () => {
   expect(cleanDraft("-4", us, { signed: false })).toBe("4");
 });
 
+test("accepts numbers typed with a Japanese IME", () => {
+  expect(cleanDraft("１，２３４．５", us)).toBe("1234.5");
+  expect(cleanDraft("－１２", us)).toBe("-12");
+  expect(cleanDraft("ー３", us)).toBe("-3");
+  expect(cleanDraft("０。５", us)).toBe("0.5");
+  expect(coreCount("１２３", 2, us)).toBe(2);
+  expect(interpretPaste("￥１２，０００円", us)).toBe("12000");
+  expect(interpretPaste("５０％", us)).toBe("50");
+});
+
 test("formats thousands grouping without changing the draft", () => {
   expect(formatDraft("1234567.891", us)).toBe("1,234,567.891");
   expect(formatDraft("-1000", us)).toBe("-1,000");
@@ -60,6 +70,9 @@ test("derives a short unit symbol", () => {
   expect(unitAffix("unit.usd", "USD")).toEqual({ prefix: "$" });
   expect(unitAffix("unit.percent", "percent (%)")).toEqual({ suffix: "%" });
   expect(unitAffix("area.unit.square-metre", "square metres (m²)")).toEqual({
+    suffix: "m²",
+  });
+  expect(unitAffix("area.unit.square-metre", "平方メートル（m²）")).toEqual({
     suffix: "m²",
   });
   expect(unitAffix(undefined, undefined)).toEqual({});

@@ -1,3 +1,9 @@
+/** The inverse of `civilDate(raw).ordinal`, as YYYY-MM-DD. */
+export function civilDateText(ordinal: number): string {
+  // 1970-01-01 is day 719163 counted from 0001-01-01 as day 1.
+  return new Date((ordinal - 719_163) * 86_400_000).toISOString().slice(0, 10);
+}
+
 /** Proleptic Gregorian dates 0001-01-01 through 9999-12-31, independent of timezone. */
 export function civilDate(
   raw: string | undefined,

@@ -1,3 +1,4 @@
+import { regional } from "../../../../calculators/src/numeric/region";
 import {
   type UnitConversionErrorCode,
   type UnitConversionResult,
@@ -34,14 +35,24 @@ const dimensionOrder: UnitDimension[] = [
   "time",
 ];
 
-const defaultTargetByDimension: Record<UnitDimension, string> = {
-  length: "ft",
-  mass: "lb",
-  temperature: "f",
-  area: "ft2",
-  volume: "l",
-  time: "s",
-};
+const defaultTargetByDimension: Record<UnitDimension, string> = regional(
+  {
+    length: "ft",
+    mass: "lb",
+    temperature: "f",
+    area: "ft2",
+    volume: "l",
+    time: "s",
+  },
+  {
+    length: "cm",
+    mass: "g",
+    temperature: "f",
+    area: "tsubo",
+    volume: "l",
+    time: "min",
+  },
+);
 
 /** Six significant figures: enough for everyday use; the working keeps every digit. */
 const SIGNIFICANT = 6;

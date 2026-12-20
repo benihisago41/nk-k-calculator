@@ -78,6 +78,17 @@ export const calculatorCatalog = [
     ]
   },
   {
+    "id": "business-days",
+    "slug": "business-days",
+    "category": "date-time",
+    "titleKey": "calculator.business-days.title",
+    "descriptionKey": "calculator.business-days.description",
+    "searchKeys": [
+      "calculator.business-days.title",
+      "calculator.business-days.search"
+    ]
+  },
+  {
     "id": "calories-per-serving",
     "slug": "calories-per-serving",
     "category": "cooking",
@@ -130,6 +141,17 @@ export const calculatorCatalog = [
     "searchKeys": [
       "calculator.confidence-interval.title",
       "calculator.confidence-interval.search"
+    ]
+  },
+  {
+    "id": "consumption-tax",
+    "slug": "consumption-tax",
+    "category": "finance",
+    "titleKey": "calculator.consumption-tax.title",
+    "descriptionKey": "calculator.consumption-tax.description",
+    "searchKeys": [
+      "calculator.consumption-tax.title",
+      "calculator.consumption-tax.search"
     ]
   },
   {
@@ -218,6 +240,17 @@ export const calculatorCatalog = [
     "searchKeys": [
       "calculator.duration.title",
       "calculator.duration.search"
+    ]
+  },
+  {
+    "id": "earthwork-volume",
+    "slug": "earthwork-volume",
+    "category": "construction",
+    "titleKey": "calculator.earthwork-volume.title",
+    "descriptionKey": "calculator.earthwork-volume.description",
+    "searchKeys": [
+      "calculator.earthwork-volume.title",
+      "calculator.earthwork-volume.search"
     ]
   },
   {
@@ -328,6 +361,17 @@ export const calculatorCatalog = [
     "searchKeys": [
       "calculator.inflation.title",
       "calculator.inflation.search"
+    ]
+  },
+  {
+    "id": "japan-income-tax",
+    "slug": "japan-income-tax",
+    "category": "finance",
+    "titleKey": "calculator.japan-income-tax.title",
+    "descriptionKey": "calculator.japan-income-tax.description",
+    "searchKeys": [
+      "calculator.japan-income-tax.title",
+      "calculator.japan-income-tax.search"
     ]
   },
   {
@@ -551,6 +595,17 @@ export const calculatorCatalog = [
     ]
   },
   {
+    "id": "resident-tax",
+    "slug": "resident-tax",
+    "category": "finance",
+    "titleKey": "calculator.resident-tax.title",
+    "descriptionKey": "calculator.resident-tax.description",
+    "searchKeys": [
+      "calculator.resident-tax.title",
+      "calculator.resident-tax.search"
+    ]
+  },
+  {
     "id": "retirement",
     "slug": "retirement",
     "category": "finance",
@@ -617,6 +672,17 @@ export const calculatorCatalog = [
     ]
   },
   {
+    "id": "social-insurance",
+    "slug": "social-insurance",
+    "category": "finance",
+    "titleKey": "calculator.social-insurance.title",
+    "descriptionKey": "calculator.social-insurance.description",
+    "searchKeys": [
+      "calculator.social-insurance.title",
+      "calculator.social-insurance.search"
+    ]
+  },
+  {
     "id": "speed",
     "slug": "speed",
     "category": "physics",
@@ -658,6 +724,28 @@ export const calculatorCatalog = [
     "searchKeys": [
       "calculator.standard-deviation.title",
       "calculator.standard-deviation.search"
+    ]
+  },
+  {
+    "id": "steel-weight",
+    "slug": "steel-weight",
+    "category": "construction",
+    "titleKey": "calculator.steel-weight.title",
+    "descriptionKey": "calculator.steel-weight.description",
+    "searchKeys": [
+      "calculator.steel-weight.title",
+      "calculator.steel-weight.search"
+    ]
+  },
+  {
+    "id": "take-home-pay",
+    "slug": "take-home-pay",
+    "category": "finance",
+    "titleKey": "calculator.take-home-pay.title",
+    "descriptionKey": "calculator.take-home-pay.description",
+    "searchKeys": [
+      "calculator.take-home-pay.title",
+      "calculator.take-home-pay.search"
     ]
   },
   {
@@ -901,6 +989,21 @@ export const inputSchemas = {
       ]
     }
   },
+  "business-days": {
+    "version": 1,
+    "operations": {
+      "count-business-days": [
+        "start",
+        "end",
+        "yearEnd"
+      ],
+      "add-business-days": [
+        "start",
+        "days",
+        "yearEnd"
+      ]
+    }
+  },
   "calories-per-serving": {
     "version": 1,
     "operations": {
@@ -963,6 +1066,21 @@ export const inputSchemas = {
         "sigma",
         "count",
         "critical"
+      ]
+    }
+  },
+  "consumption-tax": {
+    "version": 1,
+    "operations": {
+      "add-tax": [
+        "price",
+        "rate",
+        "rounding"
+      ],
+      "remove-tax": [
+        "price",
+        "rate",
+        "rounding"
       ]
     }
   },
@@ -1060,6 +1178,28 @@ export const inputSchemas = {
         "value",
         "source",
         "target"
+      ]
+    }
+  },
+  "earthwork-volume": {
+    "version": 1,
+    "operations": {
+      "average-end-area": [
+        "area1",
+        "area2",
+        "distance"
+      ],
+      "loose-volume": [
+        "bank",
+        "looseFactor"
+      ],
+      "compacted-volume": [
+        "bank",
+        "compactFactor"
+      ],
+      "bank-for-fill": [
+        "fill",
+        "compactFactor"
       ]
     }
   },
@@ -1219,6 +1359,21 @@ export const inputSchemas = {
       ]
     }
   },
+  "japan-income-tax": {
+    "version": 1,
+    "operations": {
+      "income-tax-year": [
+        "pay",
+        "insurance",
+        "spouse",
+        "under16",
+        "from16",
+        "from19",
+        "from23",
+        "other"
+      ]
+    }
+  },
   "length": {
     "version": 1,
     "operations": {
@@ -1243,6 +1398,12 @@ export const inputSchemas = {
     "version": 1,
     "operations": {
       "board-feet": [
+        "thickness",
+        "width",
+        "length",
+        "quantity"
+      ],
+      "cubic-metres": [
         "thickness",
         "width",
         "length",
@@ -1488,6 +1649,21 @@ export const inputSchemas = {
       ]
     }
   },
+  "resident-tax": {
+    "version": 1,
+    "operations": {
+      "resident-tax-year": [
+        "pay",
+        "insurance",
+        "spouse",
+        "under16",
+        "from16",
+        "from19",
+        "from23",
+        "other"
+      ]
+    }
+  },
   "retirement": {
     "version": 1,
     "operations": {
@@ -1565,6 +1741,29 @@ export const inputSchemas = {
       ]
     }
   },
+  "social-insurance": {
+    "version": 1,
+    "operations": {
+      "kyokai-monthly": [
+        "pay",
+        "prefecture",
+        "age",
+        "business"
+      ],
+      "kyokai-bonus": [
+        "pay",
+        "prefecture",
+        "age",
+        "business"
+      ],
+      "union-monthly": [
+        "pay",
+        "healthRate",
+        "careRate",
+        "business"
+      ]
+    }
+  },
   "speed": {
     "version": 1,
     "operations": {
@@ -1606,6 +1805,64 @@ export const inputSchemas = {
       ],
       "sample": [
         "values"
+      ]
+    }
+  },
+  "steel-weight": {
+    "version": 1,
+    "operations": {
+      "rebar": [
+        "size",
+        "length",
+        "quantity"
+      ],
+      "steel-plate": [
+        "thickness",
+        "width",
+        "plateLength",
+        "quantity"
+      ],
+      "round-bar": [
+        "diameter",
+        "length",
+        "quantity"
+      ],
+      "steel-pipe": [
+        "diameter",
+        "wall",
+        "length",
+        "quantity"
+      ]
+    }
+  },
+  "take-home-pay": {
+    "version": 1,
+    "operations": {
+      "kyokai-year": [
+        "monthly",
+        "bonus",
+        "times",
+        "prefecture",
+        "age",
+        "business",
+        "spouse",
+        "under16",
+        "from16",
+        "from19",
+        "from23"
+      ],
+      "union-year": [
+        "monthly",
+        "bonus",
+        "times",
+        "healthRate",
+        "careRate",
+        "business",
+        "spouse",
+        "under16",
+        "from16",
+        "from19",
+        "from23"
       ]
     }
   },

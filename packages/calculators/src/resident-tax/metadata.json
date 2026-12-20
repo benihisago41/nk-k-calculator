@@ -1,0 +1,24 @@
+{
+  "id": "resident-tax",
+  "slug": "resident-tax",
+  "category": "finance",
+  "titleKey": "calculator.resident-tax.title",
+  "descriptionKey": "calculator.resident-tax.description",
+  "searchKeys": [
+    "calculator.resident-tax.title",
+    "calculator.resident-tax.search"
+  ],
+  "inputSchemaVersion": 1,
+  "operations": {
+    "resident-tax-year": [
+      "pay",
+      "insurance",
+      "spouse",
+      "under16",
+      "from16",
+      "from19",
+      "from23",
+      "other"
+    ]
+  }
+}

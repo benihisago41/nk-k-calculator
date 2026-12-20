@@ -36,7 +36,15 @@ export const seoTitles = {
   inflation: "Inflation calculator: future cost and value of money",
   length: "Length converter: cm, inches, feet, metres and miles",
   "loan-payments": "Loan payment calculator: monthly payment and interest",
-  lumber: "Board foot calculator for lumber",
+  lumber: "Lumber calculator: board feet and cubic metres",
+  "steel-weight": "Steel weight calculator for rebar, plate and pipe",
+  "earthwork-volume": "Earthwork calculator for cut and fill volume",
+  "consumption-tax": "Japanese consumption tax calculator",
+  "social-insurance": "Japanese social insurance premium calculator",
+  "japan-income-tax": "Japanese income tax calculator for employees",
+  "resident-tax": "Japanese resident tax calculator for employees",
+  "take-home-pay": "Japanese take-home pay calculator with bonuses",
+  "business-days": "Japanese business day calculator with holidays",
   macros: "Macro calculator: protein, carbs and fat in grams",
   "margin-markup": "Margin and markup calculator: profit margin vs markup",
   mass: "Weight converter: kg, pounds, ounces and grams",
@@ -146,7 +154,23 @@ export const metaDescriptions = {
   "loan-payments":
     "Find the monthly payment on a fixed-rate loan, the total interest you'll pay and how each payment splits between interest and principal. Free.",
   lumber:
-    "Work out board feet of lumber from thickness, width, length and number of boards, with the formula and each step shown. Free and instant.",
+    "Work out board feet or cubic metres of lumber from thickness, width, length and number of boards, with the formula and steps. Free and instant.",
+  "steel-weight":
+    "Find the weight of rebar, steel plate, round bar or round pipe in kilograms from its size, length and quantity, with each step shown. Free.",
+  "earthwork-volume":
+    "Find cut and fill volume by the average end area method and convert between bank, loose and compacted soil, with each step shown. Free.",
+  "consumption-tax":
+    "Add Japanese consumption tax to a price or take it out, at the 10%, 8% or 1% rate and with your choice of rounding. Free, with steps shown.",
+  "social-insurance":
+    "Estimate health, care, pension and employment insurance withheld from monthly pay or a bonus in Japan, by prefecture and age. Free, steps shown.",
+  "japan-income-tax":
+    "Estimate a year's Japanese income tax from your pay, social insurance, spouse and dependents, with each deduction and the tax rate shown. Free.",
+  "resident-tax":
+    "Estimate a year's Japanese resident tax from last year's pay, social insurance and family, split into its city and prefecture parts. Free.",
+  "take-home-pay":
+    "Estimate yearly take-home pay in Japan from monthly pay and bonuses, after social insurance, income tax and resident tax. Free, steps shown.",
+  "business-days":
+    "Count business days in Japan between two dates, or find the date some business days later, with national holidays included. Free and instant.",
   macros:
     "Turn daily calories and your protein, carb and fat percentages into grams per day, using 4, 4 and 9 kcal per gram. Free, with every step shown.",
   "margin-markup":

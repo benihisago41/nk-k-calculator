@@ -1,4 +1,8 @@
-import type { WorkingStep } from "../../../calculators/src/contracts";
+import type {
+  FieldDescriptor,
+  WorkingStep,
+} from "../../../calculators/src/contracts";
+import { moneyCurrency } from "../../../calculators/src/numeric/money";
 import { formatDecimal, renderWorkingStep } from "../../../i18n/src/en";
 import { fillMessage } from "../components/viz";
 import type { ExamplePresenter } from "../example-presentation";
@@ -15,6 +19,8 @@ export function financeFormat(
   const zero = formatDecimal("0", locale);
   const separator = formatDecimal("0.5", locale).replace(/\p{Nd}/gu, "");
   const money = (canonical: string) => {
+    if (moneyCurrency === "JPY")
+      return formatDecimal(canonical, locale, { fractionDigits: 0 });
     const text = formatDecimal(canonical, locale, {
       fractionDigits: 2,
     });
@@ -62,6 +68,19 @@ export function renderFinanceWorking(
   return renderWorkingStep({ ...step, args }, { locale, messages });
 }
 
+/** A choice shows its label; every other input is a number. */
+export function shownInput(
+  field: FieldDescriptor,
+  value: string,
+  locale: string,
+  messages: Readonly<Record<string, string>>,
+): string {
+  const choice = field.choices?.find((c) => c.id === value);
+  return choice
+    ? messageText(messages, choice.labelKey)
+    : formatDecimal(value, locale);
+}
+
 /** Lesson example presenter: entered values as typed, answer as the page shows it. */
 export function financeExamplePresenter<
   R extends { answer: { value: string }; working: readonly WorkingStep[] },
@@ -87,7 +106,7 @@ export function financeExamplePresenter<
       fields: descriptor.fields.map((f) => ({
         id: f.id,
         label: messageText(messages, f.labelKey),
-        value: formatDecimal(example.inputs[f.id] ?? "", locale),
+        value: shownInput(f, example.inputs[f.id] ?? "", locale, messages),
       })),
       answer: answerText(
         output.result,

@@ -8,6 +8,7 @@ import {
   decimalOutput,
   parseCanonicalDecimal,
 } from "../numeric/decimal";
+import { regional } from "../numeric/region";
 export type Input = {
   operation: "roof-area";
   length: string;
@@ -41,14 +42,15 @@ export const operationDescriptors = {
         id: "rise",
         labelKey: "roofing.field.rise",
         sign: "nonnegative",
-        defaultValue: "6",
+        // 6 in 12, or 4/10: Japanese pitches are stated per ten.
+        defaultValue: regional("6", "4"),
         input: "decimal",
       },
       {
         id: "run",
         labelKey: "roofing.field.run",
         sign: "nonnegative",
-        defaultValue: "12",
+        defaultValue: regional("12", "10"),
         input: "decimal",
       },
       {

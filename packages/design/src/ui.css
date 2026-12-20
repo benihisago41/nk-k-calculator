@@ -629,6 +629,12 @@ input[type="search"]::-webkit-search-decoration {
   min-width: 0;
 }
 
+.oc-field-hint {
+  margin: 0;
+  color: var(--oc-muted);
+  font-size: 0.85rem;
+}
+
 .oc-field-label {
   font-size: 0.85rem;
   font-weight: 600;
@@ -910,6 +916,8 @@ input[type="search"]::-webkit-search-decoration {
   background: transparent;
 }
 
+/* Every answer holds at least one element, so bare text is the empty prompt. */
+.oc-answer p.oc-answer-value:not(:has(*)),
 .oc-answer-empty {
   display: block;
   padding-top: 0.1rem;
@@ -1223,10 +1231,18 @@ body[data-resizing="true"] {
     backdrop-filter: saturate(1.6) blur(14px);
   }
 
+  /* The name gives way first, so search and menu stay on a 320px screen. */
   .oc-mobilebar .oc-brand {
+    flex: 0 1 auto;
+    min-width: 0;
     margin: 0;
     padding: 0.35rem 0.4rem;
     gap: 0.65rem;
+  }
+
+  .oc-mobilebar .oc-brand-name {
+    font-size: clamp(0.85rem, 4.4vw, 1.28rem);
+    white-space: nowrap;
   }
 
   .oc-mobilebar .oc-brand-mark {
@@ -1236,6 +1252,7 @@ body[data-resizing="true"] {
 
   .oc-mobilebar-actions {
     display: flex;
+    flex: none;
     gap: 0.25rem;
   }
 

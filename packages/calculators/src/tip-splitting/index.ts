@@ -8,10 +8,14 @@ import type {
 import { DecimalValue, parseCanonicalDecimal } from "../numeric/decimal";
 import {
   MAX_USD_CENTS,
+  type MoneyCurrency,
+  moneyAnswerKind,
+  moneyCurrency,
   parseUsdCents,
   roundCents,
   usdCentsToString,
 } from "../numeric/money";
+import { regional } from "../numeric/region";
 
 export type TipSplittingInputsByOperation = {
   split: { subtotal: string; tipRate: string; people: string };
@@ -35,7 +39,7 @@ export const operationDescriptors = {
         id: "subtotal",
         labelKey: "tip-splitting.field.subtotal",
         unitKey: "unit.usd",
-        defaultValue: "86.40",
+        defaultValue: regional("86.40", "12800"),
         input: "decimal",
         sign: "nonnegative",
       },
@@ -43,7 +47,7 @@ export const operationDescriptors = {
         id: "tipRate",
         labelKey: "tip-splitting.field.tipRate",
         unitKey: "unit.percent",
-        defaultValue: "18",
+        defaultValue: regional("18", "0"),
         input: "decimal",
         sign: "nonnegative",
       },
@@ -136,7 +140,11 @@ export type TipSplittingShareArguments = {
 export type TipSplittingResult = {
   calculatorId: "tip-splitting";
   operation: "split";
-  answer: { kind: "usd-money"; currency: "USD"; cents: string };
+  answer: {
+    kind: typeof moneyAnswerKind;
+    currency: MoneyCurrency;
+    cents: string;
+  };
   subtotalCents: string;
   tipCents: string;
   totalCents: string;
@@ -235,8 +243,8 @@ export function calculate(
       calculatorId: "tip-splitting",
       operation: "split",
       answer: {
-        kind: "usd-money",
-        currency: "USD",
+        kind: moneyAnswerKind,
+        currency: moneyCurrency,
         cents: totalCents.toString(),
       },
       subtotalCents: subtotal.cents.toString(),

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { regional } from "../../../calculators/src/numeric/region";
 import type { Category } from "../catalog";
 import {
   constructionOperationPaths,
@@ -251,7 +252,7 @@ const scenes: Record<string, ReactNode> = {
       />
       <circle cx="160" cy="76" r="4.5" fill={accent} />
       <text x="160" y="146" fontSize="20" fill={accent} {...mono}>
-        3.28 ft
+        {regional("3.28 ft", "3.3 尺")}
       </text>
     </>
   ),
@@ -354,7 +355,7 @@ const scenes: Record<string, ReactNode> = {
       ))}
       <circle cx="92" cy="50" r="18" fill={accent} />
       <text x="92" y="58" fontSize="22" fill={surface} {...mono}>
-        $
+        {regional("$", "¥")}
       </text>
     </>
   ),
@@ -383,7 +384,7 @@ const scenes: Record<string, ReactNode> = {
         {...stroke}
       />
       <text x="234" y="53" fontSize="16" fill={accent} {...mono}>
-        $ / month
+        {regional("$ / month", "円 / 月")}
       </text>
     </>
   ),
@@ -442,7 +443,7 @@ const scenes: Record<string, ReactNode> = {
         />
       ))}
       <text x="104" y="124" fontSize="22" fill={ink} {...mono}>
-        $84
+        {regional("$84", "¥8,400")}
       </text>
       <path
         d="M160 90h24M184 44v92M184 44h32M184 90h32M184 136h32"
@@ -538,7 +539,12 @@ const iconPaths: Record<Category | "all", ReactNode> = {
   finance: (
     <>
       <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7v10M14.5 9.5c0-1-1-1.7-2.5-1.7s-2.5.7-2.5 1.7 1 1.4 2.5 1.7 2.5.7 2.5 1.8-1 1.7-2.5 1.7-2.5-.7-2.5-1.7" />
+      <path
+        d={regional(
+          "M12 7v10M14.5 9.5c0-1-1-1.7-2.5-1.7s-2.5.7-2.5 1.7 1 1.4 2.5 1.7 2.5.7 2.5 1.8-1 1.7-2.5 1.7-2.5-.7-2.5-1.7",
+          "M9 7.5l3 4.5 3-4.5M12 12v5M9.5 12h5M9.5 14.5h5",
+        )}
+      />
     </>
   ),
 };

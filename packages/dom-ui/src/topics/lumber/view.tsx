@@ -9,7 +9,8 @@ import {
 } from "../construction-view";
 import { adapter } from "./adapter";
 
-const DIGITS = 2;
+/** A single post is a few hundredths of a cubic metre, so m³ needs more places. */
+const DIGITS = { "board-feet": 2, "cubic-metres": 4 } as const;
 
 /** One board in oblique view; the cross-section keeps T : W, length is fixed. */
 function Board(props: {
@@ -100,18 +101,23 @@ export default function View(props: TopicViewProps) {
     <ConstructionTopic<Result, ErrorCode>
       {...props}
       adapter={adapter}
-      digits={DIGITS}
-      unit={(_, msg) => msg("lumber.answer.unit")}
+      digits={(result) => DIGITS[result.operation]}
+      unit={(_, msg, result) => msg(`lumber.answer.${result.operation}`)}
       visual={({ result, show, msg }) => {
         const v = result.visual;
-        const unit = msg("lumber.answer.unit");
+        const metric = result.operation === "cubic-metres";
+        const unit = msg(`lumber.answer.${result.operation}`);
+        const section = metric ? "millimetres" : "inches";
+        const run = metric ? "metres" : "feet";
         const vars = {
-          thickness: show(v.thickness, 3),
-          width: show(v.width, 3),
-          length: show(v.length, 3),
-          perBoard: show(v.perBoard),
+          thickness: msg(`lumber.visual.${section}`, {
+            value: show(v.thickness, 3),
+          }),
+          width: msg(`lumber.visual.${section}`, { value: show(v.width, 3) }),
+          length: msg(`lumber.visual.${run}`, { value: show(v.length, 3) }),
+          perBoard: `${show(v.perBoard)} ${unit}`,
           quantity: show(v.reference, 0),
-          answer: show(v.answer),
+          answer: `${show(v.answer)} ${unit}`,
         };
         return (
           <VizFigure
@@ -134,14 +140,14 @@ export default function View(props: TopicViewProps) {
               items={[
                 {
                   label: msg("lumber.visual.per-board"),
-                  display: `${vars.perBoard} ${unit}`,
+                  display: vars.perBoard,
                 },
                 { op: "×" },
                 { label: msg("lumber.visual.boards"), display: vars.quantity },
                 { op: "=" },
                 {
                   label: msg("lumber.visual.total"),
-                  display: `${vars.answer} ${unit}`,
+                  display: vars.answer,
                   emphasis: true,
                 },
               ]}

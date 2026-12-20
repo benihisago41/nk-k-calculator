@@ -22,5 +22,7 @@
 **Shipping**
 - [releasing.md](releasing.md): desktop versioning, CI and the release workflow
 
+- [japanese-edition.md](japanese-edition.md): 日本版の仕組み、検査、公開手順、毎年の更新
+
 **Evidence and verification**
 - [verification-matrix.md](verification-matrix.md), [evidence/](evidence/)

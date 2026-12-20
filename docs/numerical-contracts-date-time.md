@@ -18,6 +18,10 @@ Strict 24-hour `HH:MM`. Explicit shift-end choice `same-day` or `next-day`, mapp
 
 Source hour 0–23, minute 0–59; whole-minute offsets −840 through +840, chosen from the offsets in use (UTC−12:00 to UTC+14:00) as IDs such as `utc-minus-5` or `utc-plus-5-30`. Total source minute−source offset+target offset; floor division by1440 returns day shift, remainder returns target minute-of-day 0–1439. Minute-of-day is the primary numeric output; the view shows it as HH:MM with the day shift, and the lesson explains the conversion. Independent fixtures 23:30 UTC→UTC+2 returns90 minutes, day+1; 01:00 UTC+2→UTC returns1380 minutes, day−1; noon UTC→UTC+5:30 returns1050 minutes. No named-zone or DST database; use known offsets for the event date.
 
+## Japanese business days
+
+Dates from 2024-01-01 through 2027-12-31, the years whose holidays the Cabinet Office has published (`packages/calculators/src/business-days/holidays.ts`). Counting includes both dates; adding starts on the day after the start date, 1–500 business days. Saturdays, Sundays, holidays and, when chosen, 29 December to 3 January are closed. Each day is counted once, as weekend first, then holiday, then year-end. Independent fixtures: September 2026 →19 business days; 5 business days after 2026-04-28 and 3 after 2026-12-25 (→2027-01-05).
+
 ## Video status
 
 Age, date-difference, countdown, work-hours and time-zone are explicitly **video pending**. Narration and wide/tall rendering remain launch readiness work.

@@ -13,6 +13,7 @@ import {
   roundUsdToCents,
   usdCentsToString,
 } from "../numeric/money";
+import { regional } from "../numeric/region";
 export type Input = {
   operation: "save";
   principal: string;
@@ -30,7 +31,7 @@ export const operationDescriptors = {
         labelKey: "savings.field.principal",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "5000",
+        defaultValue: regional("5000", "500000"),
         input: "decimal",
       },
       {
@@ -38,7 +39,7 @@ export const operationDescriptors = {
         labelKey: "savings.field.deposit",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "250",
+        defaultValue: regional("250", "30000"),
         input: "decimal",
       },
       {
@@ -46,7 +47,7 @@ export const operationDescriptors = {
         labelKey: "savings.field.annualRate",
         unitKey: "unit.percent",
         sign: "nonnegative",
-        defaultValue: "4",
+        defaultValue: regional("4", "1"),
         input: "decimal",
       },
       {

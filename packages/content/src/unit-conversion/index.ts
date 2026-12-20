@@ -1,6 +1,7 @@
+import { forRegion } from "../region";
 import type { Lesson } from "../schema";
 
-export const lesson: Lesson = {
+const base: Lesson = {
   calculatorId: "unit-conversion",
   blocks: [
     {
@@ -149,3 +150,14 @@ export const lesson: Lesson = {
     },
   ],
 };
+
+export const lesson = forRegion(base, {
+  "example-imperial-gallon": {
+    inputs: { value: "6", source: "tatami", target: "m2" },
+    expected: "9.72",
+  },
+  "example-acre": {
+    inputs: { value: "100", source: "m2", target: "tsubo" },
+    expected: "30.25",
+  },
+});

@@ -13,6 +13,7 @@ import {
   roundUsdToCents,
   usdCentsToString,
 } from "../numeric/money";
+import { regional } from "../numeric/region";
 export type Input = {
   operation: "future-cost" | "purchasing-power";
   amount: string;
@@ -29,7 +30,7 @@ export const operationDescriptors = {
         labelKey: "inflation.field.amount",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "1000",
+        defaultValue: regional("1000", "1000000"),
         input: "decimal",
       },
       {
@@ -37,7 +38,7 @@ export const operationDescriptors = {
         labelKey: "inflation.field.annualRate",
         unitKey: "unit.percent",
         sign: "nonnegative",
-        defaultValue: "3",
+        defaultValue: regional("3", "2"),
         input: "decimal",
       },
       {
@@ -70,7 +71,7 @@ export const operationDescriptors = {
         labelKey: "inflation.field.amount",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "1000",
+        defaultValue: regional("1000", "1000000"),
         input: "decimal",
       },
       {
@@ -78,7 +79,7 @@ export const operationDescriptors = {
         labelKey: "inflation.field.annualRate",
         unitKey: "unit.percent",
         sign: "nonnegative",
-        defaultValue: "3",
+        defaultValue: regional("3", "2"),
         input: "decimal",
       },
       {

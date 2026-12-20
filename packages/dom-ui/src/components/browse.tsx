@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import { plural } from "../../../i18n/src/en";
+import { buildLocale, localeTags } from "../../../i18n/src/locales";
 import { ui } from "../../../i18n/src/ui";
 import {
   type CatalogItem,
@@ -60,13 +61,36 @@ function intercept(handler: (() => void) | undefined) {
 }
 
 function countText(count: number) {
-  return plural("en-US", count, {
+  return plural(localeTags[buildLocale], count, {
     one: ui["ui.catalog.count.one"],
     other: ui["ui.catalog.count.other"],
   }).replace("{count}", String(count));
 }
 
 export function BrandMark() {
+  if (buildLocale === "ja")
+    return (
+      <div className="oc-brand-mark-wrap">
+        <svg
+          className="oc-brand-mark"
+          viewBox="0 0 48 48"
+          width="34"
+          height="34"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect width="48" height="48" rx="9" fill="#142f50" />
+          <path
+            d="M10 32V15l12 17V15M28 15v17m0-8 10-9m-10 9 10 8"
+            fill="none"
+            stroke="#fff"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
+    );
   return (
     <div className="oc-brand-mark-wrap">
       <svg
@@ -550,50 +574,59 @@ export function Sidebar(props: {
           )}
         </PillGroup>
         <div className="oc-side-settings">
-          <aside className="oc-side-creator">
+          {buildLocale === "en" && (
+            <aside className="oc-side-creator">
+              <a
+                className="oc-side-creator-link"
+                href={creatorUrl}
+                target="_blank"
+                rel="noopener"
+                aria-label={ui["ui.creator.linkedin"]}
+              >
+                <img
+                  className="oc-side-creator-photo"
+                  src="/tony.jpg"
+                  width="32"
+                  height="32"
+                  alt={ui["ui.creator.photoAlt"]}
+                />
+              </a>
+              <div className="oc-side-creator-bubble">
+                <p>{ui["ui.creator.message"]}</p>
+                <p className="oc-side-creator-ask">{ui["ui.creator.ask"]}</p>
+                <a href="/help/">{ui["ui.creator.cta"]} →</a>
+              </div>
+            </aside>
+          )}
+          {buildLocale === "en" ? <SidebarDownload /> : null}
+          {buildLocale === "en" ? (
             <a
-              className="oc-side-creator-link"
-              href={creatorUrl}
+              className="oc-side-github"
+              href={repositoryUrl}
               target="_blank"
               rel="noopener"
-              aria-label={ui["ui.creator.linkedin"]}
             >
-              <img
-                className="oc-side-creator-photo"
-                src="/tony.jpg"
-                width="32"
-                height="32"
-                alt={ui["ui.creator.photoAlt"]}
-              />
+              <span className="oc-side-github-mark">
+                <GitHubMark />
+              </span>
+              <span className="oc-side-github-copy">
+                <strong>{ui["ui.sidebar.github.title"]}</strong>
+                <span>{ui["ui.sidebar.github.text"]}</span>
+              </span>
+              <svg
+                className="oc-side-github-arrow"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path d="M5 11 11 5M6 5h5v5" />
+              </svg>
             </a>
-            <div className="oc-side-creator-bubble">
-              <p>{ui["ui.creator.message"]}</p>
-              <p className="oc-side-creator-ask">{ui["ui.creator.ask"]}</p>
-              <a href="/help/">{ui["ui.creator.cta"]} →</a>
-            </div>
-          </aside>
-          <SidebarDownload />
-          <a
-            className="oc-side-github"
-            href={repositoryUrl}
-            target="_blank"
-            rel="noopener"
-          >
-            <span className="oc-side-github-mark">
-              <GitHubMark />
-            </span>
-            <span className="oc-side-github-copy">
-              <strong>{ui["ui.sidebar.github.title"]}</strong>
-              <span>{ui["ui.sidebar.github.text"]}</span>
-            </span>
-            <svg
-              className="oc-side-github-arrow"
-              viewBox="0 0 16 16"
-              aria-hidden="true"
-            >
-              <path d="M5 11 11 5M6 5h5v5" />
-            </svg>
-          </a>
+          ) : (
+            <a className="oc-side-link" href="https://nk-k-support.com/">
+              <span>NK建設実務サポート</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
           <button
             type="button"
             className="oc-side-link"

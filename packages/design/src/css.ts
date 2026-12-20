@@ -44,8 +44,42 @@ const names: Record<keyof (typeof tokens.color)["light"], string> = {
   physicsSoft: "--oc-physics-soft",
 };
 
+declare const __OC_WEB_LOCALE__: "en" | "ja" | undefined;
+const isJapaneseWeb =
+  typeof __OC_WEB_LOCALE__ !== "undefined" && __OC_WEB_LOCALE__ === "ja";
+
+const japaneseColors = {
+  light: {
+    canvas: "#f6f8fc",
+    surface: "#ffffff",
+    ink: "#26394e",
+    muted: "#4a6178",
+    line: "#d8e3ef",
+    accent: "#215db8",
+    accentInk: "#ffffff",
+    accentSoft: "#edf4ff",
+    focus: "#215db8",
+    barTrack: "#dce7f4",
+  },
+  dark: {
+    canvas: "#101c2c",
+    surface: "#192b40",
+    ink: "#edf4ff",
+    muted: "#b7c9de",
+    line: "#344a63",
+    accent: "#94c0ff",
+    accentInk: "#142f50",
+    accentSoft: "#243c5b",
+    focus: "#94c0ff",
+    barTrack: "#344a63",
+  },
+} as const;
+
 function block(selector: string, theme: ThemeName): string {
-  const lines = Object.entries(tokens.color[theme]).map(
+  const colors = isJapaneseWeb
+    ? { ...tokens.color[theme], ...japaneseColors[theme] }
+    : tokens.color[theme];
+  const lines = Object.entries(colors).map(
     ([key, value]) => `  ${names[key as keyof typeof names]}: ${value};`,
   );
   return `${selector} {\n${lines.join("\n")}\n  color-scheme: ${theme};\n}`;
@@ -56,5 +90,5 @@ export const variableCss = [
   block(":root, [data-theme='light']", "light"),
   `@media (prefers-color-scheme: dark) {\n  ${block(":root:not([data-theme='light'])", "dark").replaceAll("\n", "\n  ")}\n}`,
   block("[data-theme='dark']", "dark"),
-  `:root {\n  --oc-font-serif: ${tokens.type.serif};\n  --oc-font-sans: ${tokens.type.sans};\n  --oc-font-mono: ${tokens.type.mono};\n  --oc-motion: ${tokens.motionMs}ms;\n  --oc-bg-surface: var(--oc-surface);\n  --oc-border-color: var(--oc-line);\n  --oc-text-main: var(--oc-ink);\n  --oc-text-muted: var(--oc-muted);\n  --oc-bg-element: var(--oc-canvas);\n  --oc-bg-hover: var(--oc-accent-soft);\n  --oc-bg-primary-tint: var(--oc-result-soft);\n  --oc-bg-info: var(--oc-info-soft);\n  --oc-accent-color: var(--oc-accent);\n  --oc-accent-dark: var(--oc-accent);\n  --oc-accent-light: var(--oc-accent);\n  --oc-color-info: var(--oc-info);\n  --oc-text-info: var(--oc-info);\n}`,
+  `:root {\n  --oc-font-serif: ${isJapaneseWeb ? tokens.type.sans : tokens.type.serif};\n  --oc-font-sans: ${tokens.type.sans};\n  --oc-font-mono: ${tokens.type.mono};\n  --oc-motion: ${tokens.motionMs}ms;\n  --oc-bg-surface: var(--oc-surface);\n  --oc-border-color: var(--oc-line);\n  --oc-text-main: var(--oc-ink);\n  --oc-text-muted: var(--oc-muted);\n  --oc-bg-element: var(--oc-canvas);\n  --oc-bg-hover: var(--oc-accent-soft);\n  --oc-bg-primary-tint: var(--oc-result-soft);\n  --oc-bg-info: var(--oc-info-soft);\n  --oc-accent-color: var(--oc-accent);\n  --oc-accent-dark: var(--oc-accent);\n  --oc-accent-light: var(--oc-accent);\n  --oc-color-info: var(--oc-info);\n  --oc-text-info: var(--oc-info);\n}`,
 ].join("\n");

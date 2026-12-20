@@ -3,7 +3,7 @@ import { packCatalog } from "@open-calculators/calculators";
 import { bootScript } from "@open-calculators/design/boot";
 import { variableCss } from "@open-calculators/design/css";
 import "@open-calculators/design/ui.css";
-import { defaultLocale, localeDirections } from "@open-calculators/i18n/locales";
+import { buildLocale, localeDirections } from "@open-calculators/i18n/locales";
 import { ui } from "@open-calculators/i18n/ui";
 import { OG_HEIGHT, OG_WIDTH, ogImagePath } from "../og";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -31,7 +31,7 @@ const imageAlt = ui["ui.og.alt"].replace("{title}", title);
 const jsonLd = noindex ? undefined : structuredData(pathname, site);
 ---
 <!doctype html>
-<html lang={defaultLocale} dir={localeDirections[defaultLocale]}>
+<html lang={buildLocale} dir={localeDirections[buildLocale]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,7 +40,7 @@ const jsonLd = noindex ? undefined : structuredData(pathname, site);
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:site_name" content={ui["ui.app.name"]} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="ja_JP" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -54,8 +54,8 @@ const jsonLd = noindex ? undefined : structuredData(pathname, site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content={imageAlt} />
-    <meta name="theme-color" content="#f6f1e8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101c2c" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     {jsonLd ? <script type="application/ld+json" is:inline set:html={jsonLd}></script> : null}
@@ -81,24 +81,6 @@ const jsonLd = noindex ? undefined : structuredData(pathname, site);
           navigator.serviceWorker.addEventListener("controllerchange", send);
         }).catch(() => {});
       }
-    </script>
-    <script is:inline>
-      // Production site only: OpenPanel (cookieless page views) and Relay (our cross-promo, which reports through window.op).
-      (function () {
-        if (location.hostname !== "librecalculator.com") return;
-        window.op = window.op || function () { (window.op.q = window.op.q || []).push(arguments); };
-        window.op("init", { apiUrl: "https://op.boringdystopia.ai/api", clientId: "8156cdae-68c7-47f4-a5cb-d46d7e845523", trackScreenViews: true, trackOutgoingLinks: true, trackAttributes: true });
-        var add = function (src, site) {
-          var el = document.createElement("script");
-          el.src = src;
-          el.defer = true;
-          el.async = true;
-          if (site) el.dataset.site = site;
-          document.head.appendChild(el);
-        };
-        add("https://openpanel.dev/op1.js");
-        add("https://relay.boringdystopia.ai/r.js", "librecalculator");
-      })();
     </script>
     <noscript>
       <p class="oc-page">{ui["ui.noscript"]}</p>

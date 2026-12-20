@@ -1,6 +1,7 @@
+import { forRegion } from "../region";
 import type { Lesson } from "../schema";
 
-export const lesson: Lesson = {
+const base: Lesson = {
   calculatorId: "tip-splitting",
   blocks: [
     {
@@ -119,3 +120,18 @@ export const lesson: Lesson = {
     { id: "related-percentage", kind: "related", calculatorId: "percentage" },
   ],
 };
+
+export const lesson = forRegion(base, {
+  "example-remainder": {
+    inputs: { subtotal: "10000", tipRate: "10", people: "3" },
+    expected: "11000",
+  },
+  "example-even": {
+    inputs: { subtotal: "10000", tipRate: "20", people: "4" },
+    expected: "12000",
+  },
+  "example-zero": {
+    inputs: { subtotal: "12800", tipRate: "0", people: "4" },
+    expected: "12800",
+  },
+});

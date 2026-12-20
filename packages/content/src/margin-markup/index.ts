@@ -1,5 +1,7 @@
+import { forRegion } from "../region";
 import type { Lesson } from "../schema";
-export const lesson: Lesson = {
+
+const base: Lesson = {
   calculatorId: "margin-markup",
   blocks: [
     {
@@ -99,3 +101,9 @@ export const lesson: Lesson = {
     },
   ],
 };
+
+export const lesson = forRegion(base, {
+  "example-1": { inputs: { cost: "800", price: "1000" }, expected: "20" },
+  "example-2": { inputs: { cost: "800", price: "1000" }, expected: "25" },
+  "example-3": { inputs: { cost: "1000", price: "800" }, expected: "-25" },
+});

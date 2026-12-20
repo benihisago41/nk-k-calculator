@@ -8,65 +8,83 @@ import {
   decimalOutput,
   parseCanonicalDecimal,
 } from "../numeric/decimal";
+import { regional } from "../numeric/region";
 export type Input = {
-  operation: "board-feet";
+  operation: "board-feet" | "cubic-metres";
   thickness: string;
   width: string;
   length: string;
   quantity: string;
 };
+export const MAX_BOARDS = 10_000;
+const working = {
+  thickness: "decimal",
+  width: "decimal",
+  length: "decimal",
+  quantity: "decimal",
+  perBoard: "decimal",
+  answer: "decimal",
+} as const;
+const fields = (
+  section: "in" | "mm",
+  run: "ft" | "m",
+  thickness: string,
+  width: string,
+  length: string,
+) =>
+  [
+    {
+      id: "thickness",
+      labelKey: "lumber.field.thickness",
+      unitKey: `lumber.unit.${section}`,
+      sign: "nonnegative",
+      defaultValue: thickness,
+      input: "decimal",
+    },
+    {
+      id: "width",
+      labelKey: "lumber.field.width",
+      unitKey: `lumber.unit.${section}`,
+      sign: "nonnegative",
+      defaultValue: width,
+      input: "decimal",
+    },
+    {
+      id: "length",
+      labelKey: "lumber.field.length",
+      unitKey: `lumber.unit.${run}`,
+      sign: "nonnegative",
+      defaultValue: length,
+      input: "decimal",
+    },
+    {
+      id: "quantity",
+      labelKey: "lumber.field.quantity",
+      defaultValue: "10",
+      input: "integer",
+    },
+  ] as const;
 export const operationDescriptors = {
   "board-feet": {
     id: "board-feet",
     labelKey: "lumber.operation.board-feet",
-    fields: [
-      {
-        id: "thickness",
-        labelKey: "lumber.field.thickness",
-        unitKey: "lumber.unit.in",
-        sign: "nonnegative",
-        defaultValue: "1.5",
-        input: "decimal",
-      },
-      {
-        id: "width",
-        labelKey: "lumber.field.width",
-        unitKey: "lumber.unit.in",
-        sign: "nonnegative",
-        defaultValue: "5.5",
-        input: "decimal",
-      },
-      {
-        id: "length",
-        labelKey: "lumber.field.length",
-        unitKey: "lumber.unit.ft",
-        sign: "nonnegative",
-        defaultValue: "8",
-        input: "decimal",
-      },
-      {
-        id: "quantity",
-        labelKey: "lumber.field.quantity",
-        defaultValue: "10",
-        input: "integer",
-      },
-    ],
+    fields: fields("in", "ft", "1.5", "5.5", "8"),
+    working: [{ messageKey: "lumber.working.summary", arguments: working }],
+  },
+  "cubic-metres": {
+    id: "cubic-metres",
+    labelKey: "lumber.operation.cubic-metres",
+    fields: fields("mm", "m", "105", "105", "3"),
     working: [
-      {
-        messageKey: "lumber.working.summary",
-        arguments: {
-          thickness: "decimal",
-          width: "decimal",
-          length: "decimal",
-          quantity: "decimal",
-          perBoard: "decimal",
-          answer: "decimal",
-        },
-      },
+      { messageKey: "lumber.working.cubic-metres", arguments: working },
     ],
   },
 } satisfies Record<Input["operation"], OperationDescriptor>;
-export const operations = Object.values(operationDescriptors);
+/** The first operation is the one the page opens with. */
+export const operations: OperationDescriptor[] = regional(
+  [operationDescriptors["board-feet"], operationDescriptors["cubic-metres"]],
+  [operationDescriptors["cubic-metres"], operationDescriptors["board-feet"]],
+);
 export const errorCodes = [
   "invalid-field",
   "out-of-range",
@@ -80,11 +98,11 @@ export type Result = {
   working: readonly WorkingStep[];
   visual: {
     kind: "boards";
-    /** Total board feet. */
+    /** Total volume, in board feet or cubic metres by operation. */
     answer: string;
     /** Number of boards. */
     reference: string;
-    /** Board feet in one board. */
+    /** Volume of one board. */
     perBoard: string;
     thickness: string;
     width: string;
@@ -103,36 +121,32 @@ export function calculate(input: Input): CalculationResult<Result, ErrorCode> {
   if (!Object.hasOwn(operationDescriptors, input.operation))
     return failure("invalid-field");
   const v = {} as Record<string, InstanceType<typeof DecimalValue>>;
-  const thickness = parseCanonicalDecimal(input.thickness);
-  if (!thickness.ok) return failure("invalid-field", "thickness");
-  if (thickness.value.lt(0.000000000001) || thickness.value.gt(1000000))
-    return failure("out-of-range", "thickness");
-  v.thickness = thickness.value;
-  const width = parseCanonicalDecimal(input.width);
-  if (!width.ok) return failure("invalid-field", "width");
-  if (width.value.lt(0.000000000001) || width.value.gt(1000000))
-    return failure("out-of-range", "width");
-  v.width = width.value;
-  const length = parseCanonicalDecimal(input.length);
-  if (!length.ok) return failure("invalid-field", "length");
-  if (length.value.lt(0.000000000001) || length.value.gt(1000000))
-    return failure("out-of-range", "length");
-  v.length = length.value;
+  for (const id of ["thickness", "width", "length"] as const) {
+    const parsed = parseCanonicalDecimal(input[id]);
+    if (!parsed.ok) return failure("invalid-field", id);
+    if (parsed.value.lt(0.000000000001) || parsed.value.gt(1000000))
+      return failure("out-of-range", id);
+    v[id] = parsed.value;
+  }
   const quantity = parseCanonicalDecimal(input.quantity);
   if (!quantity.ok) return failure("invalid-field", "quantity");
   if (
     quantity.value.lt(1) ||
-    quantity.value.gt(100) ||
+    quantity.value.gt(MAX_BOARDS) ||
     !/^\d+$/.test(input.quantity)
   )
     return failure("out-of-range", "quantity");
-  v.quantity = quantity.value;
-  const reference = v.quantity;
-  const one = v.thickness.mul(v.width).mul(v.length).div(12);
-  const answer = v.thickness.mul(v.width).mul(v.length).mul(v.quantity).div(12);
-  const value = decimalOutput(answer);
-  const ref = decimalOutput(reference);
-  const perBoard = decimalOutput(one);
+  const { thickness, width, length } = v as Record<
+    "thickness" | "width" | "length",
+    InstanceType<typeof DecimalValue>
+  >;
+  const metric = input.operation === "cubic-metres";
+  // in × in × ft ÷ 12 gives board feet; mm × mm × m ÷ 1,000,000 gives m³.
+  const divisor = metric ? 1_000_000 : 12;
+  const product = thickness.mul(width).mul(length);
+  const value = decimalOutput(product.mul(quantity.value).div(divisor));
+  const ref = decimalOutput(quantity.value);
+  const perBoard = decimalOutput(product.div(divisor));
   if (value === null || ref === null || perBoard === null)
     return failure("output-overflow");
   return {
@@ -144,12 +158,14 @@ export function calculate(input: Input): CalculationResult<Result, ErrorCode> {
       working: [
         {
           id: "summary",
-          messageKey: "lumber.working.summary",
+          messageKey: metric
+            ? "lumber.working.cubic-metres"
+            : "lumber.working.summary",
           args: {
-            thickness: { kind: "decimal", value: v.thickness.toFixed() },
-            width: { kind: "decimal", value: v.width.toFixed() },
-            length: { kind: "decimal", value: v.length.toFixed() },
-            quantity: { kind: "decimal", value: v.quantity.toFixed() },
+            thickness: { kind: "decimal", value: thickness.toFixed() },
+            width: { kind: "decimal", value: width.toFixed() },
+            length: { kind: "decimal", value: length.toFixed() },
+            quantity: { kind: "decimal", value: ref },
             perBoard: { kind: "decimal", value: perBoard },
             answer: { kind: "decimal", value },
           },
@@ -160,9 +176,9 @@ export function calculate(input: Input): CalculationResult<Result, ErrorCode> {
         answer: value,
         reference: ref,
         perBoard,
-        thickness: v.thickness.toFixed(),
-        width: v.width.toFixed(),
-        length: v.length.toFixed(),
+        thickness: thickness.toFixed(),
+        width: width.toFixed(),
+        length: length.toFixed(),
         descriptionKey: "lumber.visual.description",
         alternativeKey: "lumber.visual.alternative",
       },

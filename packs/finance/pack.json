@@ -5,6 +5,11 @@
   "titleKey": "ui.pack.finance.title",
   "descriptionKey": "ui.pack.finance.description",
   "calculatorIds": [
+    "consumption-tax",
+    "take-home-pay",
+    "social-insurance",
+    "japan-income-tax",
+    "resident-tax",
     "mortgage",
     "savings",
     "roi",

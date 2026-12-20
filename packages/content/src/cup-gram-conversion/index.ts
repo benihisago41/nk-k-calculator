@@ -1,5 +1,7 @@
+import { forRegion } from "../region";
 import type { Lesson } from "../schema";
-export const lesson: Lesson = {
+
+const base: Lesson = {
   calculatorId: "cup-gram-conversion",
   blocks: [
     {
@@ -136,3 +138,15 @@ export const lesson: Lesson = {
     },
   ],
 };
+
+export const lesson = forRegion(base, {
+  "cups-to-grams-example": {
+    inputs: { cups: "2", gramsPerCup: "110" },
+    expected: "220",
+  },
+  "grams-to-cups-example": {
+    inputs: { grams: "220", gramsPerCup: "110" },
+    expected: "2",
+  },
+  "half-cup-grams-example": { inputs: { gramsPerCup: "110" }, expected: "55" },
+});

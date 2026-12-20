@@ -5,6 +5,7 @@ import type {
 } from "../contracts";
 import { type DecimalValue, decimalOutput } from "../numeric/decimal";
 import { parseUsdCents } from "../numeric/money";
+import { regional } from "../numeric/region";
 export type Input = {
   operation: "return";
   investment: string;
@@ -21,7 +22,7 @@ export const operationDescriptors = {
         labelKey: "roi.field.investment",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "10000",
+        defaultValue: regional("10000", "1000000"),
         input: "decimal",
       },
       {
@@ -29,7 +30,7 @@ export const operationDescriptors = {
         labelKey: "roi.field.proceeds",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "12500",
+        defaultValue: regional("12500", "1250000"),
         input: "decimal",
       },
       {
@@ -37,7 +38,7 @@ export const operationDescriptors = {
         labelKey: "roi.field.fees",
         unitKey: "unit.usd",
         sign: "nonnegative",
-        defaultValue: "150",
+        defaultValue: regional("150", "15000"),
         input: "decimal",
       },
     ],

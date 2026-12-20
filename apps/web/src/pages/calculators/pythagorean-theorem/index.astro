@@ -5,9 +5,9 @@ import { lessonImports } from "@open-calculators/content";
 import { calculatorRoute } from "@open-calculators/dom-ui/catalog";
 import { LessonArticle, Sidebar } from "@open-calculators/dom-ui/components";
 import { presentExample as topicExamplePresenter } from "@open-calculators/dom-ui/topics/pythagorean/examples";
-import { en } from "@open-calculators/i18n";
-import { metaDescriptions, seoTitles } from "@open-calculators/i18n/meta";
-import { topicMessageImports } from "@open-calculators/i18n/topics";
+import { catalogMessages } from "@open-calculators/i18n";
+import { localeTags } from "@open-calculators/i18n/locales";
+import { topicMessageImports } from "@open-calculators/i18n/ja/topics";
 import { ui } from "@open-calculators/i18n/ui";
 import TopicView from "@open-calculators/dom-ui/topics/pythagorean/view";
 import Base from "../../../layouts/Base.astro";
@@ -16,10 +16,9 @@ import LessonVideo from "../../../components/LessonVideo.astro";
 
 const item = calculatorCatalog.find((candidate) => candidate.id === "pythagorean" && candidate.slug === "pythagorean-theorem");
 if (!item) throw new Error("Generated web topic does not match calculator catalog: pythagorean/pythagorean-theorem");
-const title = en[item.titleKey] ?? item.id;
-const description = en[item.descriptionKey] ?? "";
-const metaDescription = metaDescriptions[item.id as keyof typeof metaDescriptions] ?? description;
-const seoTitle = seoTitles[item.id as keyof typeof seoTitles] ?? title;
+const title = catalogMessages[item.titleKey] ?? item.id;
+const description = catalogMessages[item.descriptionKey] ?? "";
+const locale = localeTags.ja;
 
 const loadLesson = lessonImports[item.id as keyof typeof lessonImports];
 const loadMessages = topicMessageImports[item.id as keyof typeof topicMessageImports];
@@ -30,12 +29,12 @@ const [lessonData, topicMessagesData] = await Promise.all([
 
 const lesson = lessonData?.lesson;
 const messages = {
-  ...en,
+  ...catalogMessages,
   ...ui,
   ...(topicMessagesData?.messages ?? {}),
 };
 ---
-<Base title={title} fullTitle={seoTitle} description={metaDescription}>
+<Base title={title} fullTitle={title} description={description}>
   <div class="oc-app">
     <Sidebar client:load activeId={item.id} />
     <main id="calculator" data-category={item.category}>
@@ -48,18 +47,18 @@ const messages = {
             title={title}
             description={description}
             messages={messages}
-            locale="en-US"
+            locale={locale}
           />
         </div>
       </section>
       {lesson ? (
         <section class="oc-zone oc-zone-learn">
           <div class="oc-zone-inner">
-            <LessonVideo id={item.id} locale="en-US" />
+            <LessonVideo id={item.id} locale={locale} />
             <LessonArticle
               lesson={lesson}
               messages={messages}
-              locale="en-US"
+              locale={locale}
               presenter={topicExamplePresenter}
               relatedHref={(id) => calculatorRoute(id as any)}
             />
